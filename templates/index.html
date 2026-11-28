@@ -380,14 +380,34 @@
                 else capa.addEventListener('load', aplicar, { once: true });
             });
         }
-        function filterCards() { const term = search.value.trim().toLowerCase(); const emBreve = activeProvider !== 'pg'; let total = 0; cards.forEach(card => { const matchesProvider = !activeProvider || card.dataset.provider === activeProvider, distribuicao = Number(card.dataset.distribution || 0), matchesQuick = quickFilter === 'all' || (quickFilter === 'hot' && distribuicao >= 90) || (quickFilter === 'new' && card.querySelector('.new')) || (quickFilter === 'favorite' && card.classList.contains('favorite')); const visible = !emBreve && card.dataset.name.includes(term) && matchesQuick && (!favorites || card.classList.contains('favorite')) && matchesProvider; card.style.display = visible ? '' : 'none'; if (visible) total++; }); empty.style.display = !emBreve && !total ? 'block' : 'none'; document.getElementById('providerSoon').style.display = emBreve ? 'grid' : 'none'; count.textContent = emBreve ? 'Jogos em breve' : `${total} jogo${total === 1 ? '' : 's'} no catálogo`; }
+        function filterCards() {
+            const term = search.value.trim().toLowerCase();
+            const nomesProvedores = { pg: 'PG Soft', pragmatic: 'Pragmatic Play', tada: 'TaDa Gaming', wg: 'WG' };
+            let total = 0;
+            cards.forEach(card => {
+                const matchesProvider = !activeProvider || card.dataset.provider === activeProvider;
+                const distribuicao = Number(card.dataset.distribution || 0);
+                const matchesQuick = quickFilter === 'all'
+                    || (quickFilter === 'hot' && distribuicao >= 90)
+                    || (quickFilter === 'new' && card.querySelector('.new'))
+                    || (quickFilter === 'favorite' && card.classList.contains('favorite'));
+                const visible = card.dataset.name.includes(term)
+                    && matchesQuick
+                    && (!favorites || card.classList.contains('favorite'))
+                    && matchesProvider;
+                card.style.display = visible ? '' : 'none';
+                if (visible) total++;
+            });
+            empty.style.display = total ? 'none' : 'block';
+            document.getElementById('providerSoon').style.display = 'none';
+            count.textContent = `${nomesProvedores[activeProvider] || 'Todos os provedores'} · ${total} jogo${total === 1 ? '' : 's'} no catálogo`;
+        }
         let activeProvider = 'pg';
         document.querySelectorAll('.tab-btn').forEach(btn => {
             btn.addEventListener('click', () => {
                 document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
                 btn.classList.add('active');
                 activeProvider = btn.dataset.provider;
-                document.getElementById('providerSoonName').textContent = `${btn.textContent.trim()} em breve`;
                 filterCards();
             });
         });

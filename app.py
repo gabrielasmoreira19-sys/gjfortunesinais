@@ -59,6 +59,12 @@ INTERVALO_SINAIS_SEGUNDOS = 5 * 60
 FP_SINAIS_URL = "https://grupofpsinais.lat/"
 FP_GET_GAMES_ACTION = os.environ.get("FP_GET_GAMES_ACTION", "7820f629f67e9ffef54fa970c73dcc073f68f36ac7")
 FP_SYNC_INTERVAL = 15
+FP_PROVEDORES = {
+	"pg": "PG",
+	"pragmatic": "PP",
+	"tada": "TADA",
+	"wg": "WG",
+}
 PG_REMOVED_NAMES = {
 	"World Cup",
 	"Zeus vs Hades - Gods of War",
@@ -658,9 +664,17 @@ def encontrar_jogo(jogo_id):
 
 def mesclar_jogos_grupo_fp():
 	return [
-		dict(jogos_grupo_fp[nome])
-		for nome in ordem_jogos_grupo_fp
-		if nome in jogos_grupo_fp and nome in sinais_grupo_fp
+		dict(jogos_grupo_fp[chave])
+		for chave in ordem_jogos_grupo_fp
+		if chave in jogos_grupo_fp and chave in sinais_grupo_fp
+	]
+
+
+def jogos_grupo_fp_por_provedor(provedor):
+	return [
+		jogo
+		for jogo in mesclar_jogos_grupo_fp()
+		if jogo.get("provedor") == provedor
 	]
 
 
@@ -759,51 +773,61 @@ def sincronizar_sinais_grupo_fp():
 				"Next-Action": FP_GET_GAMES_ACTION,
 				"Next-Router-State-Tree": "%5B%22%22%2C%7B%22children%22%3A%5B%22__PAGE__%22%2C%7B%7D%2Cnull%2Cnull%2C0%5D%7D%2Cnull%2Cnull%2C16%5D",
 			}
-			for pagina in range(1, 21):
-				resposta = requests.post(
-					FP_SINAIS_URL,
-					headers=headers,
-					data=json.dumps(["PG", None, "all", pagina]),
-					timeout=12,
-				)
-				resposta.raise_for_status()
-				conteudo = extrair_resposta_server_action(resposta)
-				if not conteudo:
-					break
-				for jogo in conteudo.get("games", []):
-					try:
-						ultima_atualizacao = max(ultima_atualizacao, datetime.fromisoformat(str(jogo.get("updatedAt", "")).replace("Z", "+00:00")).timestamp())
-					except (TypeError, ValueError):
-						pass
-					nome = str(jogo.get("nomeJogo", "")).strip().casefold()
-					if nome and nome not in nova_ordem:
-						nova_ordem.append(nome)
-					if nome:
+			for provedor, codigo_provedor in FP_PROVEDORES.items():
+				quantidade_provedor = 0
+				for pagina in range(1, 21):
+					resposta = requests.post(
+						FP_SINAIS_URL,
+						headers=headers,
+						data=json.dumps([codigo_provedor, None, "all", pagina]),
+						timeout=12,
+					)
+					resposta.raise_for_status()
+					conteudo = extrair_resposta_server_action(resposta)
+					if not conteudo:
+						raise ValueError(f"O FP Sinais não retornou dados válidos para {codigo_provedor}, página {pagina}.")
+					for jogo in conteudo.get("games", []):
+						try:
+							ultima_atualizacao = max(ultima_atualizacao, datetime.fromisoformat(str(jogo.get("updatedAt", "")).replace("Z", "+00:00")).timestamp())
+						except (TypeError, ValueError):
+							pass
+						nome_exibicao = str(jogo.get("nomeJogo", "")).strip()
+						id_origem = str(jogo.get("id", "")).strip()
+						if not nome_exibicao or not id_origem:
+							continue
+						chave = f"{codigo_provedor}:{id_origem}"
+						if chave not in nova_ordem:
+							nova_ordem.append(chave)
 						imagem = str(jogo.get("imageUrl", "")).strip()
 						if imagem.startswith("/"):
 							imagem = f"{FP_SINAIS_URL.rstrip('/')}{imagem}"
 						bets = [str(valor).strip() for valor in jogo.get("bets", []) if str(valor).strip()]
-						novos_jogos[nome] = {
-							"id": f"fp-{jogo.get('id')}",
-							"nome": str(jogo.get("nomeJogo", "")).strip(),
+						novos_jogos[chave] = {
+							"id": f"fp-{provedor}-{id_origem}",
+							"fp_key": chave,
+							"provedor": provedor,
+							"nome": nome_exibicao,
 							"imagem": imagem,
 							"bets": bets,
 							"min": bets[0] if bets else "0,40",
 							"pad": bets[6] if len(bets) > 6 else (bets[0] if bets else "0,40"),
 							"max": bets[-1] if bets else "100,00",
 						}
-					valores = {
-						"minima": jogo.get("minima"),
-						"padrao": jogo.get("padrao"),
-						"maxima": jogo.get("maxima"),
-						"distribuicao": jogo.get("porcentagem"),
-						"faixas_aposta": faixas_aposta_grupo_fp(jogo.get("bets")),
-						"apostas_sugeridas": apostas_sugeridas_grupo_fp(jogo.get("bets"), jogo.get("minima", 0), jogo.get("padrao", 0), jogo.get("maxima", 0), jogo.get("categoriaJogo", "PG")),
-					}
-					if nome and all(isinstance(valores[chave], int) for chave in ("minima", "padrao", "maxima", "distribuicao")):
-						novos_sinais[nome] = valores
-				if not conteudo.get("hasMore"):
-					break
+						valores = {
+							"minima": jogo.get("minima"),
+							"padrao": jogo.get("padrao"),
+							"maxima": jogo.get("maxima"),
+							"distribuicao": jogo.get("porcentagem"),
+							"faixas_aposta": faixas_aposta_grupo_fp(jogo.get("bets")),
+							"apostas_sugeridas": apostas_sugeridas_grupo_fp(jogo.get("bets"), jogo.get("minima", 0), jogo.get("padrao", 0), jogo.get("maxima", 0), codigo_provedor),
+						}
+						if all(isinstance(valores[chave_sinal], int) for chave_sinal in ("minima", "padrao", "maxima", "distribuicao")):
+							novos_sinais[chave] = valores
+							quantidade_provedor += 1
+					if not conteudo.get("hasMore"):
+						break
+				if not quantidade_provedor:
+					raise ValueError(f"O FP Sinais não retornou sinais válidos para {codigo_provedor}.")
 			if not novos_sinais:
 				raise ValueError("A fonte do FP Sinais não retornou jogos com sinais válidos.")
 			sinais_grupo_fp.clear()
@@ -828,7 +852,8 @@ FAIXAS_PERCENTUAIS_POR_VOLATILIDADE = {
 
 def gerar_sinal_do_ciclo(jogo_id, jogo, agora=None):
 	sincronizar_sinais_grupo_fp()
-	sinal_fp = sinais_grupo_fp.get(str(jogo.get("nome", "")).strip().casefold())
+	chave_fp = str(jogo.get("fp_key", "")).strip()
+	sinal_fp = sinais_grupo_fp.get(chave_fp) if chave_fp else None
 	if sinal_fp:
 		ciclo = int((time.time() if agora is None else agora) // INTERVALO_SINAIS_SEGUNDOS)
 		return {
@@ -946,10 +971,10 @@ def gerar_faixas_aposta(jogo):
 
 def ordenar_jogos_pg(jogos):
 	if ordem_jogos_grupo_fp:
-		posicoes_fp = {nome: indice for indice, nome in enumerate(ordem_jogos_grupo_fp)}
+		posicoes_fp = {chave: indice for indice, chave in enumerate(ordem_jogos_grupo_fp)}
 		return sorted(
 			jogos,
-			key=lambda jogo: (posicoes_fp.get(str(jogo.get("nome", "")).strip().casefold(), 10000), jogo.get("nome", "").lower()),
+			key=lambda jogo: (posicoes_fp.get(jogo.get("fp_key"), 10000), jogo.get("nome", "").lower()),
 		)
 	posicoes = {nome: indice for indice, nome in enumerate(ORDEM_DESTAQUES_PG)}
 	return sorted(jogos, key=lambda jogo: (posicoes.get(jogo.get("nome"), 1000), jogo.get("nome", "").lower()))
@@ -1020,8 +1045,10 @@ def index():
 	sincronizar_lancamentos_pg()
 	sincronizar_sinais_grupo_fp()
 	
-	# Exibe apenas jogos PG enquanto as apostas dos demais provedores não são verificadas.
-	catalogo = {"pg": mesclar_jogos_grupo_fp()}
+	catalogo = {
+		provedor: jogos_grupo_fp_por_provedor(provedor)
+		for provedor in FP_PROVEDORES
+	}
 	
 	# Preparar faixas para todos os jogos
 	for jogos_provedor in catalogo.values():
