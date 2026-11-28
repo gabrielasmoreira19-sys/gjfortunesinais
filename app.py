@@ -56,8 +56,8 @@ if CLOUDINARY_CONFIGURED:
 PG_GAMES_URL = "https://www.pgsoft.com/pt/games/all/"
 PG_SYNC_INTERVAL = 6 * 60 * 60
 INTERVALO_SINAIS_SEGUNDOS = 5 * 60
-FP_SINAIS_URL = "https://grupofpsinais.io/"
-FP_GET_GAMES_ACTION = os.environ.get("FP_GET_GAMES_ACTION", "78273770f67e1f4a79df922ae8905c49681d230098")
+FP_SINAIS_URL = "https://grupofpsinais.lat/"
+FP_GET_GAMES_ACTION = os.environ.get("FP_GET_GAMES_ACTION", "7820f629f67e9ffef54fa970c73dcc073f68f36ac7")
 FP_SYNC_INTERVAL = 15
 PG_REMOVED_NAMES = {
 	"World Cup",
@@ -656,26 +656,12 @@ def encontrar_jogo(jogo_id):
 	return None
 
 
-def mesclar_jogos_grupo_fp(jogos):
-	existentes = {str(jogo.get("nome", "")).strip().casefold() for jogo in jogos}
-	nomes_fp = list(ordem_jogos_grupo_fp)
-	nomes_fp.extend(nome for nome in jogos_grupo_fp if nome not in nomes_fp)
-	for nome in nomes_fp:
-		jogo_fp = jogos_grupo_fp.get(nome)
-		if not jogo_fp or nome in existentes:
-			continue
-		bets = jogo_fp.get("bets", [])
-		jogos.append(
-			{
-				"id": jogo_fp["id"],
-				"nome": jogo_fp["nome"],
-				"min": bets[0] if bets else "0,40",
-				"pad": bets[6] if len(bets) > 6 else (bets[0] if bets else "0,40"),
-				"max": bets[-1] if bets else "100,00",
-				"imagem": jogo_fp.get("imagem", ""),
-			}
-		)
-	return jogos
+def mesclar_jogos_grupo_fp():
+	return [
+		dict(jogos_grupo_fp[nome])
+		for nome in ordem_jogos_grupo_fp
+		if nome in jogos_grupo_fp and nome in sinais_grupo_fp
+	]
 
 
 def classificar_volatilidade(jogo):
@@ -796,12 +782,16 @@ def sincronizar_sinais_grupo_fp():
 						imagem = str(jogo.get("imageUrl", "")).strip()
 						if imagem.startswith("/"):
 							imagem = f"{FP_SINAIS_URL.rstrip('/')}{imagem}"
+						bets = [str(valor).strip() for valor in jogo.get("bets", []) if str(valor).strip()]
 						novos_jogos[nome] = {
-						"id": f"fp-{jogo.get('id')}",
-						"nome": str(jogo.get("nomeJogo", "")).strip(),
-						"imagem": imagem,
-						"bets": [str(valor).strip() for valor in jogo.get("bets", [])],
-					}
+							"id": f"fp-{jogo.get('id')}",
+							"nome": str(jogo.get("nomeJogo", "")).strip(),
+							"imagem": imagem,
+							"bets": bets,
+							"min": bets[0] if bets else "0,40",
+							"pad": bets[6] if len(bets) > 6 else (bets[0] if bets else "0,40"),
+							"max": bets[-1] if bets else "100,00",
+						}
 					valores = {
 						"minima": jogo.get("minima"),
 						"padrao": jogo.get("padrao"),
@@ -814,14 +804,17 @@ def sincronizar_sinais_grupo_fp():
 						novos_sinais[nome] = valores
 				if not conteudo.get("hasMore"):
 					break
-			if novos_sinais:
-				sinais_grupo_fp.clear()
-				sinais_grupo_fp.update(novos_sinais)
-				ordem_jogos_grupo_fp = nova_ordem
-				jogos_grupo_fp = novos_jogos
-				ultima_atualizacao_fp_remota = ultima_atualizacao or time.time()
+			if not novos_sinais:
+				raise ValueError("A fonte do FP Sinais não retornou jogos com sinais válidos.")
+			sinais_grupo_fp.clear()
+			sinais_grupo_fp.update(novos_sinais)
+			ordem_jogos_grupo_fp = nova_ordem
+			jogos_grupo_fp = novos_jogos
+			ultima_atualizacao_fp_remota = ultima_atualizacao or time.time()
 			ultima_sincronizacao_fp = time.time()
-		except (OSError, ValueError, requests.RequestException):
+		except (OSError, ValueError, requests.RequestException) as erro:
+			ultima_sincronizacao_fp = time.time()
+			app.logger.warning("Falha ao sincronizar dados do FP Sinais: %s", erro)
 			return
 
 
@@ -1028,7 +1021,7 @@ def index():
 	sincronizar_sinais_grupo_fp()
 	
 	# Exibe apenas jogos PG enquanto as apostas dos demais provedores não são verificadas.
-	catalogo = {"pg": mesclar_jogos_grupo_fp(carregar_catalogo_provedor("pg"))}
+	catalogo = {"pg": mesclar_jogos_grupo_fp()}
 	
 	# Preparar faixas para todos os jogos
 	for jogos_provedor in catalogo.values():
