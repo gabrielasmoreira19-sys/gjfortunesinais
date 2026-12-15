@@ -600,6 +600,8 @@ def salvar_admin():
 	}
 	plataformas = []
 	for indice in range(60):
+		if request.form.get(f"plataforma_remover_{indice}") == "1":
+			continue
 		link = request.form.get(f"plataforma_link_{indice}", "").strip()
 		imagem = salvar_upload(f"plataforma_imagem_{indice}") or request.form.get(f"plataforma_imagem_url_{indice}", "").strip() or request.form.get(f"plataforma_imagem_atual_{indice}", "").strip()
 		if imagem or link:

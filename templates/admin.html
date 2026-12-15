@@ -65,7 +65,20 @@
         .check { display: flex; align-items: center; gap: 8px; margin-top: 15px; }
         .check input { width: auto; margin: 0; accent-color: var(--gold); }
         .hint { margin: 7px 0 0; color: #a9a0b8; font-size: 11px; font-weight: 400; }
-        .platform-row { display: grid; grid-template-columns: 1fr 1.3fr; gap: 10px; padding: 13px 0; border-top: 1px solid #4e4266; }
+        .platform-row { display: grid; grid-template-columns: 1fr 1.3fr auto; gap: 10px; padding: 13px 0; border-top: 1px solid #4e4266; align-items: end; }
+        .platform-row.removed { display: none; }
+        .platform-remove-btn {
+            align-self: end;
+            height: 38px;
+            padding: 8px 12px;
+            border: 1px solid #a24f5d;
+            border-radius: 6px;
+            background: #4c2630;
+            color: #ffd8df;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 700;
+        }
         .story-row { display: grid; grid-template-columns: 1fr 1fr 1.3fr auto; gap: 10px; padding: 13px 0; border-top: 1px solid #4e4266; align-items: center; }
         .platform-row:first-of-type, .story-row:first-of-type { border-top: 0; }
         .save {
@@ -443,6 +456,8 @@
                             <input type="hidden" name="plataforma_imagem_atual_{{ indice }}" value="{{ plataforma.imagem|default('') }}">
                             <input name="plataforma_imagem_url_{{ indice }}" value="{{ plataforma.imagem|default('') }}" placeholder="URL da imagem">
                         </label>
+                        <button class="platform-remove-btn" type="button" data-remove-platform="true">Remover</button>
+                        <input type="hidden" name="plataforma_remover_{{ indice }}" value="">
                     </div>
                 {% endfor %}
                 <div class="add-more-wrap">
@@ -769,6 +784,18 @@
         const link = row.querySelector('input[name^="plataforma_link_"]')?.value?.trim() || '';
         const imagem = row.querySelector('input[name^="plataforma_imagem_url_"]')?.value?.trim() || row.querySelector('input[name^="plataforma_imagem_atual_"]')?.value?.trim() || '';
         return Boolean(link || imagem);
+    });
+    document.querySelectorAll('[data-remove-platform="true"]').forEach(button => {
+        button.addEventListener('click', () => {
+            const row = button.closest('[data-platform-row="true"]');
+            if (!row) return;
+            row.querySelectorAll('input').forEach(input => {
+                if (!input.name.startsWith('plataforma_remover_')) input.value = '';
+            });
+            const remover = row.querySelector('input[name^="plataforma_remover_"]');
+            if (remover) remover.value = '1';
+            row.classList.add('removed');
+        });
     });
     controlarPopups();
 
