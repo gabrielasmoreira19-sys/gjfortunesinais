@@ -301,6 +301,114 @@
         .bank-modal input { border-color:#b9dcef; background:#f8fcff; color:#15324a; }
         .bank-calculate,.play-option { border:1px solid #d0b36e; background:linear-gradient(180deg,#f4dfa7,#c9a85d); color:#4a3511; }
         .how-close,.bank-close,.play-close { background:#edf7fd; color:#15324a; }
+        .catalog-timer-bar {
+            position:fixed;
+            left:16px;
+            right:auto;
+            bottom:16px;
+            z-index:16;
+            display:flex;
+            align-items:center;
+            gap:7px;
+            width:max-content;
+            max-width:calc(100vw - 112px);
+            margin:0;
+            padding:9px 13px;
+            border:1px solid #b9dcef;
+            border-radius:999px;
+            background:rgba(255,255,255,.96) !important;
+            box-shadow:0 5px 18px #3b718c24;
+            color:#15324a;
+            font-size:0;
+            white-space:nowrap;
+        }
+        .catalog-timer-bar::before { content:'Atualiza em'; font-size:12px; font-weight:700; }
+        .catalog-timer-bar b { margin:0; color:#a17c38 !important; font-size:14px; }
+        .grid { gap:11px; perspective:none; }
+        .card {
+            border:1px solid #c4deeb !important;
+            border-radius:10px;
+            background:#fff !important;
+            box-shadow:0 5px 16px #407d9818 !important;
+            transform:none;
+        }
+        .card .cover,.card .info { transform:none; }
+        .card .info::before { display:none; }
+        .card:hover { border-color:#83c6df !important; box-shadow:0 8px 20px #407d9824 !important; transform:translateY(-2px); }
+        .info { padding:8px 8px 9px; background:#fff !important; }
+        .info h3 { min-height:24px; margin-bottom:5px; font-size:14px; }
+        .metric { margin-top:4px; }
+        .metric-line { color:#3e5b70; }
+        .track { height:4px; }
+        .wins { margin:7px 0 4px; }
+        .bet { padding:4px 2px; border-color:#d6e8f1; border-radius:6px; background:#f5faff; color:#496477; }
+        .bet strong { color:#a17c38; }
+        .range { border-color:#dfd2ad; color:#526a7a; }
+        .range strong { color:#15324a; }
+        .actions { margin-top:7px; }
+        .actions button { padding:8px 3px; border-radius:7px; }
+        .member-access {
+            border-color:#c5a45a;
+            border-radius:10px;
+            background:#f4faff;
+            color:#36566b;
+        }
+        .member-access a { background:#d8effa; color:#1e6486; }
+        .vip-bets {
+            gap:6px;
+            padding:8px;
+            border-color:#d7e8f0;
+            background:#f6fbfe;
+            color:#456276;
+        }
+        .vip-bets-title { color:#a17c38; }
+        .vip-bet-group > strong { color:#31566b; }
+        .vip-item { border:1px solid #e1cc91; background:#f7edcf; color:#5d4b25; box-shadow:none; }
+        .vip-item small,.vip-item strong { color:#5d4b25; }
+        .technical-data { border-color:#d7e8f0; background:#f4faff; color:#456276; }
+        .technical-data strong { color:#a17c38; }
+        .quick-filter { border-color:#c5dce8; border-radius:999px; background:#f4faff; color:#526a7a; }
+        .quick-filter.active,.quick-filter:hover { border-color:#8bc9e0; background:#dff3fb; color:#1e6486; }
+        .highlights { border-color:#d7e8f0; border-radius:12px; background:#f6fbfe; }
+        .highlights-head { border-color:#d7e8f0; }
+        .highlights-head h2 { color:#a17c38; }
+        .highlight { border-color:#d7e8f0; }
+        .highlight span { color:#456276; }
+        .tab-btn.active { border-bottom-color:#c5a45a; color:#a17c38; }
+        .play { border-color:#8bc9e0; background:linear-gradient(135deg,#dff3fb,#a9dced); color:#1c526d; }
+        .demo { border-color:#dfd2ad; background:linear-gradient(135deg,#fbf3dc,#e9d59d); color:#5d4b25; }
+        .launch-modal,.referral-modal,.play-modal {
+            border-color:#b9dcef;
+            background:linear-gradient(145deg,#fff,#f0f8fc);
+            color:#15324a;
+        }
+        .launch-copy p,.play-copy p,.referral-copy p,.how-copy p { color:#526a7a; }
+        .legend-item { border-color:#d7e8f0; background:#f6fbfe; color:#456276; }
+        .legend-item strong { color:#15324a; }
+        .share-link { border-color:#d7e8f0; background:#f6fbfe; }
+        .share-link input { color:#15324a; }
+        .telegram-float,.back-top {
+            border-color:#b9dcef;
+            background:#fff;
+            color:#247da9;
+            box-shadow:0 5px 16px #407d9824;
+        }
+        @media(max-width:760px) {
+            .catalog-timer-bar { left:10px; bottom:calc(10px + env(safe-area-inset-bottom)); max-width:calc(100vw - 105px); padding:8px 11px; }
+            .catalog-timer-bar::before { font-size:11px; }
+            .catalog-timer-bar b { font-size:13px; }
+            .grid { gap:7px; }
+            .card { border-radius:9px; }
+            .info { padding:6px 5px 7px; }
+            .info h3 { min-height:21px; margin-bottom:4px; font-size:12px; }
+            .metric { margin-top:3px; }
+            .metric-line { font-size:7px; }
+            .wins { margin:5px 0 3px; font-size:6px; }
+            .bet { padding:3px 1px; }
+            .actions button { padding:7px 2px; font-size:9px; }
+            .member-access { padding:10px; font-size:.75rem; }
+            .member-access a { padding:8px 10px; }
+        }
     </style>
     {% if false and configuracao.tema.fundo_ativo and configuracao.tema.fundo_imagem %}
     <style>
