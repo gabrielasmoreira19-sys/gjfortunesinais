@@ -252,10 +252,10 @@
             --text:#15324a;
             --muted:#64748b;
         }
-        body { color:var(--text) !important; background:linear-gradient(135deg,#fafdff 0%,#edf7fd 55%,#e5f3fb 100%) !important; }
-        body::before { background:radial-gradient(circle at 12% 0,#d8effb 0,transparent 32%),linear-gradient(135deg,#fafdff,#edf7fd) !important; opacity:1 !important; filter:none !important; transform:none !important; }
+        body { color:var(--text) !important; background:linear-gradient(135deg,#ffffff 0%,#f2faff 52%,#e9f8fc 100%) !important; padding-bottom:110px; }
+        body::before { background:radial-gradient(circle at 12% 0,#c9f2f8 0,transparent 32%),linear-gradient(135deg,#ffffff,#edfaff) !important; opacity:1 !important; filter:none !important; transform:none !important; }
         body::after { background:repeating-linear-gradient(125deg,rgba(45,138,184,.025) 0 1px,transparent 1px 18px) !important; }
-        .top { border-bottom:1px solid #b9dcef; background:rgba(255,255,255,.96) !important; box-shadow:0 4px 18px #8ebed133; }
+        .top { border-bottom:1px solid #91dce7; background:linear-gradient(90deg,#c1f3f7,#f3fdff 52%,#d4f6f7) !important; box-shadow:0 4px 18px #68b7c42b; }
         .brand { color:#15324a; text-shadow:none; }
         .brand-mark { border-color:var(--gold); color:#a17c38; background:#fffaf0; }
         .icon-btn,.timer,.timer-mobile,.update,.search,.filter,.catalog-timer-bar,.platforms,.responsible-banner,.managed-banner {
@@ -267,7 +267,7 @@
         .hero-carousel,.platform-dance,.platform-showcase { border-color:#b9dcef !important; background:#ffffffee !important; box-shadow:0 8px 24px #72abc52a; }
         .platform-card span { color:#15324a; }
         .vip { border-color:var(--gold) !important; color:#a17c38 !important; }
-        .site-nav { border-color:#cce4f2; background:#ffffffcc; }
+        .site-nav { border-color:#a9dfe9; background:linear-gradient(90deg,#d8f6f9,#f8fdff,#d5f4f7); }
         .site-nav a { color:#4c6b80; }
         .site-nav a:hover,.site-nav a:first-child,.provider-tabs .active,.tab-btn:hover { color:#247da9 !important; }
         .provider-tabs { border-bottom-color:#cce4f2; }
@@ -303,45 +303,79 @@
         .how-close,.bank-close,.play-close { background:#edf7fd; color:#15324a; }
         .catalog-timer-bar {
             position:fixed;
-            left:16px;
-            right:auto;
-            bottom:16px;
-            z-index:16;
+            right:0;
+            bottom:50px;
+            left:0;
+            z-index:19;
             display:flex;
             align-items:center;
-            gap:7px;
-            width:max-content;
-            max-width:calc(100vw - 112px);
+            justify-content:center;
+            gap:6px;
+            width:auto;
+            max-width:none;
             margin:0;
-            padding:9px 13px;
-            border:1px solid #b9dcef;
-            border-radius:999px;
-            background:rgba(255,255,255,.96) !important;
-            box-shadow:0 5px 18px #3b718c24;
-            color:#15324a;
+            padding:8px 12px;
+            border:0;
+            border-top:1px solid #a8e1e9;
+            border-radius:0;
+            background:linear-gradient(90deg,#d3f6f8,#f5fdff 52%,#c9f2f4) !important;
+            box-shadow:0 -2px 10px #5faab51a;
+            color:#25566f;
             font-size:0;
             white-space:nowrap;
         }
-        .catalog-timer-bar::before { content:'Atualiza em'; font-size:12px; font-weight:700; }
+        .catalog-timer-bar::before { content:'Próxima atualização dos sinais:'; font-size:12px; font-weight:700; }
         .catalog-timer-bar b { margin:0; color:#a17c38 !important; font-size:14px; }
+        .timer,.timer-mobile { display:none !important; }
+        .provider-tabs {
+            position:fixed;
+            right:0;
+            bottom:0;
+            left:0;
+            z-index:20;
+            display:grid;
+            grid-template-columns:repeat(4,minmax(0,1fr));
+            gap:6px;
+            margin:0;
+            padding:6px 12px;
+            border:0;
+            border-top:1px solid #7fd2df;
+            background:linear-gradient(90deg,#bceff3,#eafcfd 52%,#b5eff1);
+            box-shadow:0 -5px 18px #4c98a71f;
+        }
+        .tab-btn {
+            padding:9px 8px;
+            border:1px solid #b5dfe8;
+            border-radius:8px;
+            background:#ffffffeb;
+            color:#39718a;
+            font-size:11px;
+            text-align:center;
+        }
+        .tab-btn.active {
+            border:1px solid #54bfd3;
+            background:linear-gradient(180deg,#7fd9e6,#55bfd2);
+            color:#fff;
+            box-shadow:0 2px 6px #4b9fb233;
+        }
         .grid { gap:11px; perspective:none; }
         .card {
             border:1px solid #c4deeb !important;
             border-radius:10px;
-            background:#fff !important;
-            box-shadow:0 5px 16px #407d9818 !important;
+            background:linear-gradient(180deg,#effaff,#e5f6fb) !important;
+            box-shadow:0 5px 16px #407d981c !important;
             transform:none;
         }
         .card .cover,.card .info { transform:none; }
         .card .info::before { display:none; }
         .card:hover { border-color:#83c6df !important; box-shadow:0 8px 20px #407d9824 !important; transform:translateY(-2px); }
-        .info { padding:8px 8px 9px; background:#fff !important; }
+        .info { padding:8px 8px 9px; background:linear-gradient(180deg,#fbfeff,#eef9fc) !important; }
         .info h3 { min-height:24px; margin-bottom:5px; font-size:14px; }
         .metric { margin-top:4px; }
         .metric-line { color:#3e5b70; }
         .track { height:4px; }
         .wins { margin:7px 0 4px; }
-        .bet { padding:4px 2px; border-color:#d6e8f1; border-radius:6px; background:#f5faff; color:#496477; }
+        .bet { padding:4px 2px; border-color:#e3d4a9; border-radius:6px; background:#fff8e7; color:#496477; }
         .bet strong { color:#a17c38; }
         .range { border-color:#dfd2ad; color:#526a7a; }
         .range strong { color:#15324a; }
@@ -350,32 +384,32 @@
         .member-access {
             border-color:#c5a45a;
             border-radius:10px;
-            background:#f4faff;
+            background:#e9f8fb;
             color:#36566b;
         }
-        .member-access a { background:#d8effa; color:#1e6486; }
+        .member-access a { background:linear-gradient(135deg,#a9eaf1,#7ed5e3); color:#174f68; }
         .vip-bets {
             gap:6px;
             padding:8px;
             border-color:#d7e8f0;
-            background:#f6fbfe;
+            background:#eaf8fb;
             color:#456276;
         }
         .vip-bets-title { color:#a17c38; }
         .vip-bet-group > strong { color:#31566b; }
         .vip-item { border:1px solid #e1cc91; background:#f7edcf; color:#5d4b25; box-shadow:none; }
         .vip-item small,.vip-item strong { color:#5d4b25; }
-        .technical-data { border-color:#d7e8f0; background:#f4faff; color:#456276; }
+        .technical-data { border-color:#c5e5ee; background:#eaf8fb; color:#456276; }
         .technical-data strong { color:#a17c38; }
         .quick-filter { border-color:#c5dce8; border-radius:999px; background:#f4faff; color:#526a7a; }
-        .quick-filter.active,.quick-filter:hover { border-color:#8bc9e0; background:#dff3fb; color:#1e6486; }
-        .highlights { border-color:#d7e8f0; border-radius:12px; background:#f6fbfe; }
+        .quick-filter.active,.quick-filter:hover { border-color:#82d4e2; background:#c9f1f6; color:#1e6486; }
+        .highlights { border-color:#b9e2eb; border-radius:12px; background:linear-gradient(135deg,#ecfaff,#ffffff); }
         .highlights-head { border-color:#d7e8f0; }
         .highlights-head h2 { color:#a17c38; }
         .highlight { border-color:#d7e8f0; }
         .highlight span { color:#456276; }
-        .tab-btn.active { border-bottom-color:#c5a45a; color:#a17c38; }
-        .play { border-color:#8bc9e0; background:linear-gradient(135deg,#dff3fb,#a9dced); color:#1c526d; }
+        .tab-btn.active { border-bottom-color:#d8b15c; color:#fff; }
+        .play { border-color:#74ccdc; background:linear-gradient(135deg,#b7edf3,#79d4e2); color:#1c526d; }
         .demo { border-color:#dfd2ad; background:linear-gradient(135deg,#fbf3dc,#e9d59d); color:#5d4b25; }
         .launch-modal,.referral-modal,.play-modal {
             border-color:#b9dcef;
@@ -388,13 +422,19 @@
         .share-link { border-color:#d7e8f0; background:#f6fbfe; }
         .share-link input { color:#15324a; }
         .telegram-float,.back-top {
+            bottom:calc(102px + env(safe-area-inset-bottom));
             border-color:#b9dcef;
             background:#fff;
             color:#247da9;
             box-shadow:0 5px 16px #407d9824;
         }
+        .back-top { bottom:calc(158px + env(safe-area-inset-bottom)); }
+        .whatsapp-float-wrap { bottom:calc(214px + env(safe-area-inset-bottom)); }
         @media(max-width:760px) {
-            .catalog-timer-bar { left:10px; bottom:calc(10px + env(safe-area-inset-bottom)); max-width:calc(100vw - 105px); padding:8px 11px; }
+            body { padding-bottom:calc(112px + env(safe-area-inset-bottom)); }
+            .provider-tabs { gap:4px; padding:6px 8px calc(6px + env(safe-area-inset-bottom)); }
+            .tab-btn { padding:8px 3px; font-size:9px; white-space:nowrap; }
+            .catalog-timer-bar { bottom:calc(47px + env(safe-area-inset-bottom)); padding:8px 8px; }
             .catalog-timer-bar::before { font-size:11px; }
             .catalog-timer-bar b { font-size:13px; }
             .grid { gap:7px; }
@@ -408,6 +448,9 @@
             .actions button { padding:7px 2px; font-size:9px; }
             .member-access { padding:10px; font-size:.75rem; }
             .member-access a { padding:8px 10px; }
+            .telegram-float { bottom:calc(101px + env(safe-area-inset-bottom)); }
+            .back-top { bottom:calc(157px + env(safe-area-inset-bottom)); }
+            .whatsapp-float-wrap { bottom:calc(213px + env(safe-area-inset-bottom)); }
         }
     </style>
     {% if false and configuracao.tema.fundo_ativo and configuracao.tema.fundo_imagem %}
