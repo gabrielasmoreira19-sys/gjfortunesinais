@@ -454,8 +454,17 @@
         }
         .top { background:linear-gradient(90deg,#8feaf0,#e9fdff 52%,#9cecf1) !important; }
         .brand { color:#145c94; }
-        .platform-dance { border-color:#79d7e5; background:linear-gradient(135deg,#e7fbff,#ffffff); }
+        .platform-dance {
+            width:fit-content;
+            max-width:100%;
+            margin:12px auto 0;
+            overflow:visible;
+            border-color:#79d7e5;
+            background:linear-gradient(135deg,#e7fbff,#ffffff);
+        }
         .platform-dance .platform-showcase {
+            width:fit-content;
+            max-width:100%;
             grid-template-columns:repeat(auto-fit,76px);
             justify-content:center;
             gap:10px;
@@ -571,7 +580,7 @@
             .platform-dance .platform-card { animation:none; }
         }
         @media(max-width:760px) {
-            .platform-dance .platform-showcase { grid-template-columns:repeat(auto-fit,68px); gap:8px; padding:11px 8px; }
+            .platform-dance .platform-showcase { width:fit-content; grid-template-columns:repeat(auto-fit,68px); gap:8px; padding:11px 8px; }
             .platform-dance .platform-card { width:68px; height:68px; }
             .platform-dance .platform-card img { width:58px; height:58px; }
         }
