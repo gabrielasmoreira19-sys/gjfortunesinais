@@ -3,7 +3,7 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>GJFORTUNESINAIS | Sinais de jogos</title>
+    <title>SINAIS777EQUIPE | Sinais de jogos</title>
     <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E{{ configuracao.tema.favicon_emoji|default('🎰')|urlencode }}%3C/text%3E%3C/svg%3E">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -240,7 +240,67 @@
         .signal-key.good { background:var(--green); } .signal-key.ok { background:var(--gold); } .signal-key.risk { background:var(--red); }
         .bank-example { margin:14px 0 0; padding:10px 12px; border-left:3px solid var(--gold); background:#ffffff0b; color:#eee6f5; font-size:11px; line-height:1.45; }
     </style>
-    {% if configuracao.tema.fundo_ativo and configuracao.tema.fundo_imagem %}
+    <style>
+        :root {
+            --bg:#f8fcff;
+            --panel:#ffffff;
+            --panel-2:#edf7fd;
+            --pink:#c5a45a;
+            --pink-2:#e4c985;
+            --gold:#c5a45a;
+            --gold-2:#b28a43;
+            --text:#15324a;
+            --muted:#64748b;
+        }
+        body { color:var(--text) !important; background:linear-gradient(135deg,#fafdff 0%,#edf7fd 55%,#e5f3fb 100%) !important; }
+        body::before { background:radial-gradient(circle at 12% 0,#d8effb 0,transparent 32%),linear-gradient(135deg,#fafdff,#edf7fd) !important; opacity:1 !important; filter:none !important; transform:none !important; }
+        body::after { background:repeating-linear-gradient(125deg,rgba(45,138,184,.025) 0 1px,transparent 1px 18px) !important; }
+        .top { border-bottom:1px solid #b9dcef; background:rgba(255,255,255,.96) !important; box-shadow:0 4px 18px #8ebed133; }
+        .brand { color:#15324a; text-shadow:none; }
+        .brand-mark { border-color:var(--gold); color:#a17c38; background:#fffaf0; }
+        .icon-btn,.timer,.timer-mobile,.update,.search,.filter,.catalog-timer-bar,.platforms,.responsible-banner,.managed-banner {
+            border-color:#b9dcef !important;
+            background:#ffffffee !important;
+            color:#15324a !important;
+        }
+        .timer b,.timer-mobile b,.catalog-timer-bar b,.gold { color:#a17c38 !important; }
+        .vip { border-color:var(--gold) !important; color:#a17c38 !important; }
+        .site-nav { border-color:#cce4f2; background:#ffffffcc; }
+        .site-nav a { color:#4c6b80; }
+        .site-nav a:hover,.site-nav a:first-child,.provider-tabs .active,.tab-btn:hover { color:#247da9 !important; }
+        .provider-tabs { border-bottom-color:#cce4f2; }
+        .tab-btn { color:#64748b; }
+        .search input { color:#15324a; }
+        .search input::placeholder { color:#7b96a8; }
+        .catalog-title h2 { color:#15324a; }
+        .card { border:1px solid #b9dcef !important; background:linear-gradient(180deg,#ffffff,#f4f9fc) !important; box-shadow:0 12px 28px #72abc52a,inset 0 1px #ffffff !important; }
+        .card:hover { border-color:#73bddc !important; box-shadow:0 18px 34px #72abc544,0 0 14px #c5a45a33 !important; }
+        .cover { background:#edf7fd; }
+        .info { background:linear-gradient(180deg,#ffffffee,#edf7fdee) !important; border-top:1px solid #d7eaf5; }
+        .info h3,.metric-line,.wins,.range,.range strong,.bet { color:#15324a; }
+        .bet { border-color:#b9dcef; background:#edf7fd; }
+        .bet strong { color:#247da9; }
+        .track { background:#d9eaf3; }
+        .fill { background:#65b8dc !important; }
+        .fill.green { background:#4ade80 !important; }
+        .fill.red { background:#c5a45a !important; }
+        .play { border-color:#79bfdc; background:linear-gradient(135deg,#9ed7ef,#62acd2); color:#15324a; }
+        .demo { border-color:#d0b36e; background:linear-gradient(135deg,#f4dfa7,#c9a85d); color:#4a3511; }
+        .responsible-banner { color:#15324a; box-shadow:0 8px 24px #72abc52a; }
+        .responsible-heading strong,.responsible-item b { color:#15324a; }
+        .responsible-item { border-color:#d4bd83; color:#64748b; }
+        .responsible-note { color:#64748b; }
+        .how-modal,.bank-modal { background:linear-gradient(145deg,#ffffffee,#edf7fdee) !important; color:#15324a; border:1px solid #b9dcef; }
+        .guide-intro { color:#64748b !important; }
+        .guide-section { border-top-color:#d7eaf5; }
+        .guide-list li { border-color:#d7eaf5; background:#edf7fd; color:#15324a; }
+        .guide-list strong { color:#15324a; }
+        .bank-example { border-left-color:var(--gold); background:#edf7fd; color:#15324a; }
+        .bank-modal input { border-color:#b9dcef; background:#f8fcff; color:#15324a; }
+        .bank-calculate,.play-option { border:1px solid #d0b36e; background:linear-gradient(180deg,#f4dfa7,#c9a85d); color:#4a3511; }
+        .how-close,.bank-close,.play-close { background:#edf7fd; color:#15324a; }
+    </style>
+    {% if false and configuracao.tema.fundo_ativo and configuracao.tema.fundo_imagem %}
     <style>
         body::before {
             content:'';
@@ -263,14 +323,14 @@
     {% endif %}
 </head>
 <body class="{{ 'member-view' if usuario_email else 'public-view' }}">
-    <header class="top"><div class="top-in"><a class="icon-btn" href="#catalogo" aria-label="Início">⌂</a><a class="icon-btn" href="{{ configuracao.telegram.link if configuracao.telegram.ativo else '#lancamentos' }}" aria-label="Telegram"><svg viewBox="0 0 240 240" width="20" height="20" fill="currentColor"><path d="M120 0C53.7 0 0 53.7 0 120s53.7 120 120 120 120-53.7 120-120S186.3 0 120 0zm55.6 82.1-19.2 90.5c-1.4 6.5-5.3 8.1-10.7 5l-29.6-21.8-14.3 13.7c-1.6 1.6-2.9 2.9-6 2.9l2.1-30.3 55.2-49.9c2.4-2.1-.5-3.3-3.7-1.2l-68.2 43-29.4-9.2c-6.4-2-6.5-6.4 1.3-9.5l114.9-44.3c5.3-2 9.9 1.3 8.1 9.7z"/></svg></a><a class="brand" href="#topo"><span class="brand-mark">GJ</span><span>GJFORTUNESINAIS</span></a><div class="timer">GJFORTUNESINAIS - Atualização em <b id="countdownTop">--:--</b></div><button class="icon-btn" type="button" aria-label="Mensagens">▣</button><button class="icon-btn vip" type="button" aria-label="VIP">VIP</button></div></header>
-    <main class="main" id="topo">{% if configuracao.banner.ativo %}<a class="managed-banner" href="{{ configuracao.banner.link or '#' }}">{% if configuracao.banner.imagem %}<img src="{{ configuracao.banner.imagem }}" alt="Banner principal">{% endif %}<div><strong>{{ configuracao.banner.titulo }}</strong><span>{{ configuracao.banner.texto }}</span></div></a>{% endif %}<div class="timer-mobile">Atualização dos sinais em <b id="countdownTopMobile">--:--</b></div>
+    <header class="top"><div class="top-in"><a class="icon-btn" href="#catalogo" aria-label="Início">⌂</a><a class="icon-btn" href="{{ configuracao.telegram.link if configuracao.telegram.ativo else '#lancamentos' }}" aria-label="Telegram"><svg viewBox="0 0 240 240" width="20" height="20" fill="currentColor"><path d="M120 0C53.7 0 0 53.7 0 120s53.7 120 120 120 120-53.7 120-120S186.3 0 120 0zm55.6 82.1-19.2 90.5c-1.4 6.5-5.3 8.1-10.7 5l-29.6-21.8-14.3 13.7c-1.6 1.6-2.9 2.9-6 2.9l2.1-30.3 55.2-49.9c2.4-2.1-.5-3.3-3.7-1.2l-68.2 43-29.4-9.2c-6.4-2-6.5-6.4 1.3-9.5l114.9-44.3c5.3-2 9.9 1.3 8.1 9.7z"/></svg></a><a class="brand" href="#topo"><span class="brand-mark">777</span><span>SINAIS777EQUIPE</span></a><div class="timer">SINAIS777EQUIPE - Atualização em <b id="countdownTop">--:--</b></div><button class="icon-btn" type="button" aria-label="Mensagens">▣</button><button class="icon-btn vip" type="button" aria-label="VIP">VIP</button></div></header>
+    <main class="main" id="topo">{% if configuracao.banner.ativo %}<a class="managed-banner" href="{{ configuracao.banner.link or '#' }}">{% if configuracao.banner.imagem %}<img src="{{ configuracao.banner.imagem }}" alt="Banner principal">{% endif %}<div><strong>SINAIS777EQUIPE</strong><span>{{ configuracao.banner.texto }}</span></div></a>{% endif %}<div class="timer-mobile">Atualização dos sinais em <b id="countdownTopMobile">--:--</b></div>
         <section class="hero-carousel" id="lancamentos"><div class="hero-track">{% if configuracao.banner.ativo and configuracao.banner.imagem %}<a class="hero-card" href="{{ configuracao.banner.link or '#' }}" target="_blank" rel="noopener"><img src="{{ configuracao.banner.imagem }}" alt="Banner principal"></a>{% endif %}{% for plataforma in configuracao.plataformas %}<a class="hero-card" href="{{ plataforma.link or '#' }}" target="_blank" rel="noopener">{% if plataforma.imagem %}<img src="{{ plataforma.imagem }}" alt="Banner da plataforma">{% else %}<span>PLATAFORMA</span>{% endif %}</a>{% endfor %}{% if configuracao.banner.ativo and configuracao.banner.imagem %}<a class="hero-card" href="{{ configuracao.banner.link or '#' }}" target="_blank" rel="noopener"><img src="{{ configuracao.banner.imagem }}" alt="Banner principal"></a>{% endif %}{% for plataforma in configuracao.plataformas %}<a class="hero-card" href="{{ plataforma.link or '#' }}" target="_blank" rel="noopener">{% if plataforma.imagem %}<img src="{{ plataforma.imagem }}" alt="Banner da plataforma">{% else %}<span>PLATAFORMA</span>{% endif %}</a>{% endfor %}</div></section>
         <section class="platform-dance"><div class="platform-showcase">{% for plataforma in configuracao.plataformas %}<a class="platform-card" href="{{ plataforma.link or '#' }}" target="_blank" rel="noopener">{% if plataforma.imagem %}<img src="{{ plataforma.imagem }}" alt="Logo da plataforma" title="Abrir plataforma">{% else %}<span>ABRIR</span>{% endif %}</a>{% endfor %}</div></section>
         <section class="platforms"><div class="feedback-wrap"><h3 class="feedback-title">Feedbacks dos Jogadores</h3><div class="feedback-stories" id="feedbackStories"></div></div></section>
         <nav class="site-nav" aria-label="Navegação do catálogo"><a href="#catalogo">⌂ Home</a><a href="#gestao-banca" id="openBank" onclick="document.getElementById('gestao-banca').hidden=false; return false;">▣ Gestão de banca</a><a href="#indique" id="openReferral" onclick="document.getElementById('indique').hidden=false; return false;">♧ Indique amigos</a><a href="#como-jogar" id="openHow" onclick="document.getElementById('como-jogar').hidden=false; return false;">ⓘ Como jogar</a><a href="{{ configuracao.telegram.link if configuracao.telegram.ativo else '#catalogo' }}">◌ Telegram</a></nav>
         <section class="tools"><div class="update">Última atualização<strong id="clock">--:--</strong></div><label class="search"><span>⌕</span><input id="search" type="search" placeholder="Pesquise o jogo aqui..." autocomplete="off"></label><button class="filter" id="fav" type="button" aria-label="Filtrar favoritos">♡</button><button class="filter" type="button" aria-label="Filtros">☷</button></section>
-        <div class="catalog-timer-bar">GJFORTUNESINAIS · Próxima atualização dos sinais em <b id="countdownCatalog">--:--</b></div>
+        <div class="catalog-timer-bar">SINAIS777EQUIPE · Próxima atualização dos sinais em <b id="countdownCatalog">--:--</b></div>
         <div class="catalog-title" id="catalogo"><h2>Todos os jogos</h2><p id="count">Catálogo PG Soft · faixas indicativas</p></div><nav class="provider-tabs"><button class="tab-btn active" data-provider="pg">PG Soft</button><button class="tab-btn" data-provider="pragmatic">Pragmatic</button><button class="tab-btn" data-provider="tada">TaDa Gaming</button><button class="tab-btn" data-provider="wg">WG</button></nav><section class="grid" id="gridJogos">{% for provedor, jogos in dados.items() %}{% for jogo in jogos %}<article class="card" id="jogo-{{ jogo.id }}" data-name="{{ jogo.nome | lower }}" data-provider="{{ provedor }}"><div class="cover"><img src="/api/capa/{{ jogo.id }}" alt="Capa de {{ jogo.nome }}" loading="lazy" onerror="this.onerror=null;this.src='https://placehold.co/500x560/371044/f3b83f?text={{ jogo.nome | urlencode }}';"><div class="distribution"><span>Distribuição: <strong>{{ jogo.sinal.distribuicao }}%</strong></span><span class="heart">♡</span></div>{% if jogo.id.startswith('pg-') or jogo.id.startswith('200') %}<span class="new">Novo</span>{% endif %}</div><div class="info"><h3 title="{{ jogo.nome }}">{{ jogo.nome }}</h3><div class="metric"><div class="metric-line"><span>Padrão</span><strong>{{ jogo.sinal.padrao }}%</strong></div><div class="track"><div class="fill" style="width:{{ jogo.sinal.padrao }}%"></div></div></div><div class="metric"><div class="metric-line"><span>Mínima</span><strong>{{ jogo.sinal.minima }}%</strong></div><div class="track"><div class="fill green" style="width:{{ jogo.sinal.minima }}%"></div></div></div><div class="metric"><div class="metric-line"><span>Máxima</span><strong>{{ jogo.sinal.maxima }}%</strong></div><div class="track"><div class="fill red" style="width:{{ jogo.sinal.maxima }}%"></div></div></div><div class="wins">Faixa de aposta</div><div class="bets"><div class="bet">MÍNIMA<strong>{{ jogo.get('exibir_min','0,40') }}</strong></div><div class="bet">PADRÃO<strong>{{ jogo.get('exibir_pad','2,00') }}</strong></div><div class="bet">MÁXIMA<strong>{{ jogo.get('exibir_max','100,00') }}</strong></div></div><div class="actions"><button class="play" type="button" data-id="{{ jogo.id }}">Jogar agora</button><button class="demo" type="button" data-id="{{ jogo.id }}">Demo</button></div><div class="analysis" id="analysis-{{ jogo.id }}"><div class="metric-line"><span>Leitura estatística</span><strong id="score-{{ jogo.id }}">--%</strong></div><div class="track"><div class="fill" id="bar-{{ jogo.id }}"></div></div></div></div></article>{% endfor %}{% endfor %}<div class="empty" id="empty">Nenhum jogo encontrado.</div></section><div class="provider-soon" id="providerSoon"><div><strong id="providerSoonName">Em breve</strong>Os jogos deste provedor estarão disponíveis após a verificação das faixas de aposta.</div></div>
         <footer class="responsible-banner" id="responsabilidade" aria-label="Jogo responsável"><div class="responsible-heading"><div class="responsible-icon">18+</div><div><strong>Jogo responsável</strong><span>Informação de responsabilidade social</span></div></div><div class="responsible-item"><b>Proibido para menores</b>Apostas são permitidas somente para maiores de 18 anos.</div><div class="responsible-item"><b>Jogue com responsabilidade</b>Não use dinheiro de compromissos, contas ou necessidades básicas.</div><div class="responsible-item"><b>Aposta não é investimento</b>Não há garantia de retorno ou de lucro.</div><p class="responsible-note">Os indicadores e as faixas exibidos neste catálogo são demonstrativos e não preveem nem garantem o resultado de nenhuma rodada. Comunicação alinhada aos princípios de jogo responsável.</p></footer>
         {% if popup_entrada and popup_entrada.imagem %}<div class="launch-overlay" id="launchPopup"><div class="launch-modal story-format"><button class="launch-close" id="closePopup" type="button" aria-label="Fechar">×</button><img src="{{ popup_entrada.imagem }}" alt="Pop-up da plataforma" loading="eager"><div class="launch-copy"><a class="launch-link" href="{{ popup_entrada.link }}" target="_blank" rel="noopener">{{ popup_entrada.botao or 'Entrar na plataforma' }}</a><button class="launch-snooze" id="snoozePopup" type="button">Não mostrar por 2 horas</button></div></div></div>{% endif %}

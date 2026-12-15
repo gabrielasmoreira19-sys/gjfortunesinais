@@ -96,6 +96,7 @@ ORDEM_DESTAQUES_PG = (
 app = Flask(__name__)
 app.secret_key = os.environ.get("SITE_SECRET_KEY", "troque-esta-chave-em-producao")
 app.permanent_session_lifetime = timedelta(days=30)
+SITE_NAME = "SINAIS777EQUIPE"
 ultima_sincronizacao_pg = 0.0
 lock_sincronizacao_pg = threading.Lock()
 ultima_sincronizacao_fp = 0.0
@@ -127,7 +128,7 @@ def combo_aposta_por_id(jogo_id):
 	indice = int(digest, 16) % len(FAIXAS_INDICATIVAS)
 	return FAIXAS_INDICATIVAS[indice]
 CONFIG_PADRAO = {
-	"banner": {"ativo": True, "titulo": "GJFORTUNESINAIS", "texto": "Sinais e informações dos seus jogos favoritos em um só lugar.", "imagem": "", "link": "#catalogo"},
+	"banner": {"ativo": True, "titulo": "SINAIS777EQUIPE", "texto": "Sinais e informações dos seus jogos favoritos em um só lugar.", "imagem": "", "link": "#catalogo"},
 	"tema": {"fundo_ativo": False, "fundo_imagem": "", "favicon_emoji": "🎰"},
 	"popup": {"ativo": False, "titulo": "Novidade no catálogo", "texto": "Confira os lançamentos mais recentes.", "imagem": "", "link": "#lancamentos", "botao": "Ver lançamentos"},
 	"popup_2": {"ativo": False, "titulo": "Nova plataforma", "texto": "Confira a segunda oferta de entrada.", "imagem": "", "link": "#lancamentos", "botao": "Entrar agora"},
@@ -416,7 +417,7 @@ def enviar_link_redefinicao(email, link):
 	if not smtp_configurado():
 		return False
 	mensagem = EmailMessage()
-	mensagem["Subject"] = "Redefina sua senha - GJFORTUNESINAIS"
+	mensagem["Subject"] = "Redefina sua senha - SINAIS777EQUIPE"
 	mensagem["From"] = os.environ["SMTP_FROM"]
 	mensagem["To"] = email
 	mensagem.set_content(f"Use este link para criar uma nova senha: {link}\n\nO link expira em 30 minutos.")

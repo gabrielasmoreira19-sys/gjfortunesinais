@@ -1,14 +1,14 @@
 {
     "banner": {
         "ativo": true,
-        "titulo": "GJFORTUNESINAIS",
+        "titulo": "SINAIS777EQUIPE",
         "texto": "Sinais e informações dos seus jogos favoritos em um só lugar.",
         "imagem": "https://res.cloudinary.com/ypngwuxt/image/upload/v1787596765/gjfortunesinais/admin/banner_imagem_ieiflk",
         "link": "#catalogo"
     },
     "tema": {
-        "fundo_ativo": true,
-        "fundo_imagem": "https://res.cloudinary.com/ypngwuxt/image/upload/v1787596765/gjfortunesinais/admin/tema_fundo_imagem_octyhk",
+        "fundo_ativo": false,
+        "fundo_imagem": "",
         "favicon_emoji": "🎰"
     },
     "popup": {
