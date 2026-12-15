@@ -56,7 +56,7 @@ if CLOUDINARY_CONFIGURED:
 PG_GAMES_URL = "https://www.pgsoft.com/pt/games/all/"
 PG_SYNC_INTERVAL = 6 * 60 * 60
 INTERVALO_SINAIS_SEGUNDOS = 5 * 60
-FP_SINAIS_URL = "https://grupofpsinais.lat/"
+FP_SINAIS_URL = "https://www.grupofpsinais.site/"
 FP_GET_GAMES_ACTION = os.environ.get("FP_GET_GAMES_ACTION", "7820f629f67e9ffef54fa970c73dcc073f68f36ac7")
 FP_SYNC_INTERVAL = 15
 FP_PROVEDORES = {
@@ -192,6 +192,17 @@ def carregar_todos_catalogos():
 		jogos = carregar_catalogo_provedor(provedor)
 		todos.extend(jogos)
 	return todos
+
+
+def jogos_locais_por_provedor(provedor):
+	jogos = []
+	for jogo_original in carregar_catalogo_provedor(provedor):
+		jogo = dict(jogo_original)
+		jogo["provedor"] = provedor
+		if provedor == "pg":
+			jogo.setdefault("id", f"pg-{jogo.get('nome', '').strip().lower().replace(' ', '-')}")
+		jogos.append(jogo)
+	return jogos
 
 
 def carregar_configuracao():
@@ -1049,6 +1060,9 @@ def index():
 		provedor: jogos_grupo_fp_por_provedor(provedor)
 		for provedor in FP_PROVEDORES
 	}
+	for provedor, jogos in catalogo.items():
+		if not jogos:
+			catalogo[provedor] = jogos_locais_por_provedor(provedor)
 	
 	# Preparar faixas para todos os jogos
 	for jogos_provedor in catalogo.values():
