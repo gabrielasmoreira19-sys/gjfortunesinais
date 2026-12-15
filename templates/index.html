@@ -452,6 +452,117 @@
             .back-top { bottom:calc(157px + env(safe-area-inset-bottom)); }
             .whatsapp-float-wrap { bottom:calc(213px + env(safe-area-inset-bottom)); }
         }
+        .top { background:linear-gradient(90deg,#8feaf0,#e9fdff 52%,#9cecf1) !important; }
+        .brand { color:#145c94; }
+        .platform-dance { border-color:#79d7e5; background:linear-gradient(135deg,#e7fbff,#ffffff); }
+        .platform-dance .platform-showcase { gap:12px; }
+        .platform-dance .platform-card {
+            border:1px solid #8bdde8;
+            border-radius:12px;
+            background:linear-gradient(145deg,#ffffff,#e9faff);
+            box-shadow:0 5px 13px #3599b326;
+        }
+        .tab-btn.active {
+            border-color:#0c79df;
+            background:linear-gradient(180deg,#168df0,#0871d6);
+            color:#fff;
+            box-shadow:0 2px 7px #1687ec40;
+        }
+        .quick-filter.active,.quick-filter:hover { border-color:#1584e6; background:#1687ec; color:#fff; }
+        .telegram-float,.whatsapp-float { position:relative; }
+        body[data-season="christmas"] .telegram-float::before,
+        body[data-season="christmas"] .whatsapp-float::before {
+            position:absolute;
+            top:-8px;
+            right:-3px;
+            width:20px;
+            height:16px;
+            border-radius:4px 9px 0 0;
+            background:linear-gradient(145deg,#f24b53 0 72%,#c51f33 73%);
+            clip-path:polygon(5% 100%,45% 0,95% 100%);
+            content:'';
+            transform:rotate(12deg);
+            filter:drop-shadow(0 1px 1px #793);
+        }
+        body[data-season="christmas"] .telegram-float::after,
+        body[data-season="christmas"] .whatsapp-float::after {
+            position:absolute;
+            top:2px;
+            right:-4px;
+            width:9px;
+            height:9px;
+            border:2px solid #fff;
+            border-radius:50%;
+            background:#fff;
+            box-shadow:-10px 8px 0 -2px #fff;
+            content:'';
+        }
+        body[data-season="new-year"] .telegram-float::before,
+        body[data-season="new-year"] .whatsapp-float::before {
+            position:absolute;
+            top:-7px;
+            right:-13px;
+            width:auto;
+            height:auto;
+            padding:2px 4px;
+            border:1px solid #d5ad50;
+            border-radius:8px;
+            background:#fff8df;
+            color:#8c6b21;
+            content:'2027';
+            font-size:7px;
+            font-weight:900;
+            clip-path:none;
+            transform:none;
+        }
+        body[data-season="new-year"] .telegram-float::after,
+        body[data-season="new-year"] .whatsapp-float::after {
+            position:absolute;
+            top:-9px;
+            right:-6px;
+            color:#d5ad50;
+            content:'✦';
+            font-size:11px;
+        }
+        .seasonal-sky { position:fixed; inset:0; z-index:30; overflow:hidden; pointer-events:none; }
+        .seasonal-sky[hidden] { display:none !important; }
+        .seasonal-sky span {
+            position:absolute;
+            top:-20px;
+            left:var(--left);
+            color:var(--flake);
+            font-size:var(--size);
+            opacity:.78;
+            text-shadow:0 1px 3px #ffffffcc;
+            animation:seasonal-fall var(--duration) linear var(--delay) infinite;
+        }
+        .seasonal-sky[data-season="new-year"] span {
+            top:var(--top);
+            color:#d5ad50;
+            animation:seasonal-sparkle 2.4s ease-in-out var(--delay) infinite alternate;
+        }
+        @keyframes seasonal-fall {
+            to { transform:translate3d(var(--drift),110vh,0) rotate(360deg); }
+        }
+        @keyframes seasonal-sparkle {
+            to { opacity:.22; transform:scale(.65) rotate(30deg); }
+        }
+        .seasonal-badge {
+            display:table;
+            margin:8px auto 0;
+            padding:5px 9px;
+            border:1px solid #d5ad50;
+            border-radius:999px;
+            background:#fffaf0;
+            color:#8c6b21;
+            font-size:10px;
+            font-weight:900;
+        }
+        .seasonal-badge[hidden] { display:none; }
+        @media(prefers-reduced-motion:reduce) {
+            .seasonal-sky { display:none !important; }
+            .platform-dance .platform-card { animation:none; }
+        }
     </style>
     {% if false and configuracao.tema.fundo_ativo and configuracao.tema.fundo_imagem %}
     <style>
@@ -833,6 +944,59 @@
         }
         iniciarFeedbackStories();
         document.getElementById('backTop').addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+        const seasonalSky = document.createElement('div');
+        seasonalSky.className = 'seasonal-sky';
+        seasonalSky.setAttribute('aria-hidden', 'true');
+        document.body.appendChild(seasonalSky);
+        const seasonalBadge = document.createElement('div');
+        seasonalBadge.className = 'seasonal-badge';
+        const platformDance = document.querySelector('.platform-dance');
+        if (platformDance) platformDance.insertBefore(seasonalBadge, platformDance.firstChild);
+        const seasonalSnowColors = ['#ffffff', '#ffffff', '#e33b4c', '#31a56b', '#d2a83c'];
+        let currentSeason = null;
+        function atualizarDecoracaoSazonal() {
+            const hoje = new Date();
+            const mes = hoje.getMonth();
+            const dia = hoje.getDate();
+            let temporada = 'none';
+            let anoNovo = hoje.getFullYear();
+            if (mes === 11 && dia <= 26) temporada = 'christmas';
+            else if (mes === 11 && dia >= 27) {
+                temporada = 'new-year';
+                anoNovo += 1;
+            } else if (mes === 0 && dia <= 2) temporada = 'new-year';
+            if (temporada === currentSeason) return;
+            currentSeason = temporada;
+            document.body.dataset.season = temporada;
+            seasonalSky.replaceChildren();
+            seasonalSky.dataset.season = temporada;
+            if (seasonalBadge) {
+                seasonalBadge.hidden = temporada === 'none';
+                seasonalBadge.textContent = temporada === 'christmas'
+                    ? '🎄 Decoração de Natal até 26/12'
+                    : temporada === 'new-year' ? `✨ Feliz ${anoNovo} ✨` : '';
+            }
+            if (temporada === 'none') {
+                seasonalSky.hidden = true;
+                return;
+            }
+            seasonalSky.hidden = false;
+            const quantidade = temporada === 'christmas' ? 48 : 24;
+            for (let indice = 0; indice < quantidade; indice += 1) {
+                const enfeite = document.createElement('span');
+                enfeite.textContent = temporada === 'christmas' && indice % 3 ? '❄' : '✦';
+                enfeite.style.setProperty('--left', `${Math.random() * 100}%`);
+                enfeite.style.setProperty('--size', `${8 + Math.random() * 10}px`);
+                enfeite.style.setProperty('--delay', `${-Math.random() * 18}s`);
+                enfeite.style.setProperty('--duration', `${7 + Math.random() * 11}s`);
+                enfeite.style.setProperty('--drift', `${-35 + Math.random() * 70}px`);
+                enfeite.style.setProperty('--top', `${Math.random() * 100}%`);
+                enfeite.style.setProperty('--flake', seasonalSnowColors[indice % seasonalSnowColors.length]);
+                seasonalSky.appendChild(enfeite);
+            }
+        }
+        atualizarDecoracaoSazonal();
+        window.setInterval(atualizarDecoracaoSazonal, 60 * 1000);
     </script>
 </body>
 </html>
