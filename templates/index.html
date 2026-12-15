@@ -455,13 +455,23 @@
         .top { background:linear-gradient(90deg,#8feaf0,#e9fdff 52%,#9cecf1) !important; }
         .brand { color:#145c94; }
         .platform-dance { border-color:#79d7e5; background:linear-gradient(135deg,#e7fbff,#ffffff); }
-        .platform-dance .platform-showcase { gap:12px; }
+        .platform-dance .platform-showcase {
+            grid-template-columns:repeat(auto-fit,76px);
+            justify-content:center;
+            gap:10px;
+            padding:12px 8px;
+        }
         .platform-dance .platform-card {
+            width:76px;
+            height:76px;
+            min-height:0;
+            padding:0;
             border:1px solid #8bdde8;
             border-radius:12px;
             background:linear-gradient(145deg,#ffffff,#e9faff);
             box-shadow:0 5px 13px #3599b326;
         }
+        .platform-dance .platform-card img { width:64px; height:64px; }
         .tab-btn.active {
             border-color:#0c79df;
             background:linear-gradient(180deg,#168df0,#0871d6);
@@ -559,6 +569,11 @@
         @media(prefers-reduced-motion:reduce) {
             .seasonal-sky { display:none !important; }
             .platform-dance .platform-card { animation:none; }
+        }
+        @media(max-width:760px) {
+            .platform-dance .platform-showcase { grid-template-columns:repeat(auto-fit,68px); gap:8px; padding:11px 8px; }
+            .platform-dance .platform-card { width:68px; height:68px; }
+            .platform-dance .platform-card img { width:58px; height:58px; }
         }
     </style>
     {% if false and configuracao.tema.fundo_ativo and configuracao.tema.fundo_imagem %}
