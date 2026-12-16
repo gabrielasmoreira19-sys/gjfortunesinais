@@ -455,7 +455,7 @@
         .top { background:linear-gradient(90deg,#8feaf0,#e9fdff 52%,#9cecf1) !important; }
         .brand { color:#145c94; }
         .platform-dance {
-            width:fit-content;
+            width:max-content;
             max-width:100%;
             margin:12px auto 0;
             overflow:visible;
@@ -464,13 +464,16 @@
         }
         .platform-dance .platform-showcase {
             display:flex;
-            flex-wrap:wrap;
-            width:fit-content;
+            flex-wrap:nowrap;
+            width:max-content;
             max-width:100%;
             justify-content:center;
             gap:10px;
             padding:12px 8px;
+            overflow-x:auto;
+            scrollbar-width:none;
         }
+        .platform-dance .platform-showcase::-webkit-scrollbar { display:none; }
         .platform-dance .platform-card {
             width:76px;
             height:76px;
@@ -581,7 +584,7 @@
             .platform-dance .platform-card { animation:none; }
         }
         @media(max-width:760px) {
-            .platform-dance .platform-showcase { width:fit-content; gap:8px; padding:11px 8px; }
+            .platform-dance .platform-showcase { width:max-content; flex-wrap:nowrap; gap:8px; padding:11px 8px; }
             .platform-dance .platform-card { width:68px; height:68px; }
             .platform-dance .platform-card img { width:58px; height:58px; }
         }
