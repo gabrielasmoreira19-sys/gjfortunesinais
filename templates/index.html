@@ -495,7 +495,7 @@
             box-shadow:0 2px 7px #1687ec40;
         }
         .quick-filter.active,.quick-filter:hover { border-color:#1584e6; background:#1687ec; color:#fff; }
-        .telegram-float,.whatsapp-float,.platform-dance .platform-card { position:relative; }
+        .whatsapp-float,.platform-dance .platform-reel { position:relative; }
         .seasonal-platform-decoration {
             position:absolute;
             top:-10px;
@@ -582,14 +582,82 @@
         @keyframes seasonal-sparkle {
             to { opacity:.22; transform:scale(.65) rotate(30deg); }
         }
+        .platform-picker-overlay { position:fixed; inset:0; z-index:40; display:grid; place-items:center; padding:16px; background:#0b1525b8; }
+        .platform-picker-overlay[hidden] { display:none !important; }
+        .platform-picker-dialog { position:relative; width:min(620px,100%); max-height:calc(100dvh - 32px); overflow:auto; border:1px solid #d8c17d; border-radius:24px; background:linear-gradient(150deg,#fff,#f0f9fc); color:#18344b; box-shadow:0 24px 70px #112c4566; }
+        .platform-picker-close { position:absolute; top:10px; right:10px; z-index:2; display:grid; place-items:center; width:36px; height:36px; border:1px solid #d5e7ee; border-radius:50%; background:#fff; color:#31566b; cursor:pointer; font-size:21px; }
+        .platform-dance { width:auto; max-width:none; margin:0; padding:27px 24px 22px; overflow:visible; border:0; border-radius:24px; background:transparent; box-shadow:none; text-align:center; }
+        .platform-picker-title { margin:0; color:#a17c38; font-family:'Barlow Condensed',sans-serif; font-size:26px; text-transform:uppercase; }
+        .platform-picker-hint { margin:5px 0 0; color:#526a7a; font-size:12px; line-height:1.45; }
+        .platform-machine[hidden] { display:none !important; }
+        .slot-machine { position:relative; width:min(520px,100%); margin:18px auto 0; padding:17px 76px 17px 17px; border:7px solid #d2b354; border-radius:25px; background:linear-gradient(145deg,#1d6590,#124263 52%,#0d344f); box-shadow:inset 0 0 0 3px #f6e5a5,0 12px 24px #204a6038; }
+        .slot-machine-top { display:flex; align-items:center; justify-content:center; gap:10px; margin:0 0 12px; color:#fff1b4; font-family:'Barlow Condensed',sans-serif; font-size:16px; font-weight:800; letter-spacing:1px; text-shadow:0 2px 3px #102f49; }
+        .slot-machine-top span { color:#f9dd79; font-size:23px; letter-spacing:2px; }
+        .platform-dance .platform-showcase { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:7px; width:100%; margin:0; padding:8px; overflow:hidden; border:1px solid #bca45c; border-radius:15px; background:linear-gradient(180deg,#b8cad0,#fff 18%,#eaf3f6 84%,#879aa1); box-shadow:inset 0 2px 8px #112b3a44; }
+        .platform-reel { position:relative; display:grid; place-items:center; min-width:0; min-height:105px; padding:7px; overflow:hidden; border:2px solid #e6d58f; border-radius:11px; background:#fff; box-shadow:inset 0 0 0 3px #f1f8fa,0 3px 6px #19344944; }
+        .platform-reel img { display:block; width:min(100%,98px); height:86px; object-fit:contain; filter:drop-shadow(0 4px 4px #174b7044); }
+        .platform-machine.is-spinning .platform-reel { animation:platformReelPulse .16s ease-in-out infinite alternate; }
+        .platform-machine.is-spinning .platform-reel img { animation:platformReelImage .16s ease-in-out infinite alternate; filter:blur(1px) drop-shadow(0 5px 4px #174b7044); }
+        @keyframes platformReelPulse { to { transform:translateY(-3px); } }
+        @keyframes platformReelImage { to { transform:translateY(5px); opacity:.72; } }
+        .platform-lever { position:absolute; top:50%; right:-4px; width:70px; height:190px; padding:0; transform:translateY(-43%); border:0; background:transparent; cursor:pointer; }
+        .platform-lever:disabled { cursor:not-allowed; opacity:.6; }
+        .lever-rail { position:absolute; inset:0; display:block; }
+        .lever-base { position:absolute; right:9px; bottom:17px; width:47px; height:24px; border:2px solid #9a6b22; border-radius:8px 8px 13px 13px; background:linear-gradient(180deg,#ffdf75,#c88a25); box-shadow:0 4px 5px #0e2e45aa; }
+        .lever-arm { position:absolute; right:28px; bottom:36px; width:11px; height:112px; transform:rotate(-13deg); transform-origin:50% 100%; border:1px solid #9d722c; border-radius:8px; background:linear-gradient(90deg,#f3e5b2,#fff,#aa833d); box-shadow:1px 2px 4px #0b2d42aa; }
+        .lever-knob { position:absolute; top:9px; right:11px; width:42px; height:42px; border:3px solid #f8e394; border-radius:50%; background:radial-gradient(circle at 32% 28%,#fffae7,#df3c4c 39%,#9f172b 76%,#5f1020); box-shadow:0 4px 8px #0c2e45aa,inset -3px -4px 6px #58112088; }
+        .lever-copy { position:absolute; right:4px; bottom:-5px; left:4px; color:#fff1b4; font-size:10px; font-weight:900; letter-spacing:.5px; text-shadow:0 1px 2px #173a53; }
+        .platform-machine.is-spinning .lever-arm { animation:leverPull .22s ease-in-out infinite alternate; }
+        @keyframes leverPull { to { transform:rotate(28deg); } }
+        .platform-lever:hover:not(:disabled) .lever-knob { filter:brightness(1.12); }
+        .platform-spin-status { min-height:16px; margin:12px 0 0; color:#526a7a; font-size:11px; }
+        .platform-empty { padding:18px 8px 8px; color:#526a7a; font-size:12px; }
+        .platform-modal-overlay { position:fixed; inset:0; z-index:50; display:grid; place-items:center; padding:18px; background:#0b1525c9; }
+        .platform-modal-overlay[hidden] { display:none !important; }
+        .platform-modal { position:relative; width:min(440px,100%); max-height:calc(100dvh - 36px); overflow:auto; padding:24px; border:1px solid #d8c17d; border-radius:18px; background:linear-gradient(150deg,#fff,#f3fbff); color:#18344b; box-shadow:0 24px 70px #112c4555; text-align:center; }
+        .platform-modal-close { position:absolute; top:10px; right:10px; display:grid; place-items:center; width:34px; height:34px; border:1px solid #d5e7ee; border-radius:50%; background:#fff; color:#31566b; cursor:pointer; font-size:21px; }
+        .platform-modal-logo-wrap { display:grid; place-items:center; width:180px; height:180px; margin:4px auto 16px; border:1px solid #d9eaf0; border-radius:24px; background:radial-gradient(circle,#fff 35%,#e7f8fc); box-shadow:0 10px 24px #3d91a522; }
+        .platform-modal-logo { max-width:150px; max-height:150px; object-fit:contain; }
+        .platform-modal h2 { margin:0 0 8px; color:#a17c38; font-family:'Barlow Condensed',sans-serif; font-size:26px; text-transform:uppercase; }
+        .platform-modal p { margin:0 auto 18px; max-width:330px; color:#526a7a; font-size:13px; line-height:1.55; }
+        .platform-modal-actions { display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+        .platform-modal-actions button,.platform-modal-actions a { display:grid; place-items:center; min-height:46px; padding:10px; border:1px solid #e0cf9f; border-radius:999px; background:linear-gradient(135deg,#fff5d5,#e8d394); color:#614b1e; cursor:pointer; font-size:13px; font-weight:800; }
+        .platform-modal-actions a { border-color:#86d3e2; background:linear-gradient(135deg,#b7edf3,#79d4e2); color:#174f68; }
+        .platform-modal-note { display:block; margin-top:14px; color:#728797; font-size:10px; line-height:1.45; }
+        .fortune-float-wrap { position:fixed; right:12px; bottom:270px; z-index:16; width:92px; height:92px; }
+        .fortune-float-wrap[hidden] { display:none !important; }
+        .fortune-float { position:relative; display:block; width:100%; height:100%; padding:0; border:0; background:transparent; cursor:pointer; line-height:0; filter:drop-shadow(0 5px 8px #172f4c66); transition:transform .2s,filter .2s; }
+        .fortune-float img { display:block; width:100%; height:100%; object-fit:contain; }
+        .fortune-float:hover { transform:translateY(-4px) scale(1.04); filter:drop-shadow(0 8px 12px #172f4c88); }
+        .fortune-float:focus-visible { outline:3px solid #d8b15c; outline-offset:3px; border-radius:50%; }
+        .fortune-float-close { position:absolute; top:-3px; right:-3px; z-index:2; display:grid; place-items:center; width:21px; height:21px; padding:0; border:1px solid #fff; border-radius:50%; background:#edfaffed; color:#41647a; box-shadow:0 2px 6px #173a5355; cursor:pointer; font-size:14px; line-height:1; opacity:.78; }
+        .fortune-float-close:hover,.fortune-float-close:focus-visible { opacity:1; }
         @media(prefers-reduced-motion:reduce) {
             .seasonal-sky { display:none !important; }
-            .platform-dance .platform-card { animation:none; }
+            .platform-machine.is-spinning .platform-reel,.platform-machine.is-spinning .platform-reel img,.platform-machine.is-spinning .lever-arm { animation:none; }
         }
         @media(max-width:760px) {
-            .platform-dance .platform-showcase { width:max-content; flex-wrap:nowrap; gap:8px; padding:11px 8px; }
-            .platform-dance .platform-card { width:68px; height:68px; }
-            .platform-dance .platform-card img { width:58px; height:58px; }
+            .platform-picker-overlay { padding:10px; }
+            .platform-picker-dialog { max-height:calc(100dvh - 20px); border-radius:19px; }
+            .platform-dance { padding:25px 12px 16px; }
+            .platform-picker-title { font-size:22px; }
+            .platform-picker-hint { max-width:320px; margin-right:auto; margin-left:auto; font-size:10px; }
+            .slot-machine { margin-top:14px; padding:13px 56px 13px 10px; border-width:5px; border-radius:19px; }
+            .slot-machine-top { gap:6px; margin-bottom:9px; font-size:13px; }
+            .slot-machine-top span { font-size:19px; }
+            .platform-dance .platform-showcase { gap:4px; padding:5px; border-radius:11px; }
+            .platform-reel { min-height:72px; padding:4px; border-width:1px; border-radius:8px; }
+            .platform-reel img { height:58px; }
+            .platform-lever { right:-5px; width:55px; height:152px; transform:translateY(-40%); }
+            .lever-base { right:6px; bottom:13px; width:38px; height:21px; }
+            .lever-arm { right:21px; bottom:29px; width:9px; height:87px; }
+            .lever-knob { top:9px; right:8px; width:35px; height:35px; }
+            .lever-copy { right:1px; left:1px; font-size:9px; }
+            .platform-spin-status { font-size:10px; }
+            .platform-modal { padding:22px 18px; }
+            .platform-modal-logo-wrap { width:154px; height:154px; }
+            .platform-modal-logo { max-width:128px; max-height:128px; }
+            .fortune-float-wrap { right:8px; bottom:calc(318px + env(safe-area-inset-bottom)); width:80px; height:80px; }
         }
     </style>
     {% if false and configuracao.tema.fundo_ativo and configuracao.tema.fundo_imagem %}
@@ -618,7 +686,47 @@
     <header class="top"><div class="top-in"><a class="icon-btn" href="#catalogo" aria-label="Início">⌂</a><a class="icon-btn" href="{{ configuracao.telegram.link if configuracao.telegram.ativo else '#lancamentos' }}" aria-label="Telegram"><svg viewBox="0 0 240 240" width="20" height="20" fill="currentColor"><path d="M120 0C53.7 0 0 53.7 0 120s53.7 120 120 120 120-53.7 120-120S186.3 0 120 0zm55.6 82.1-19.2 90.5c-1.4 6.5-5.3 8.1-10.7 5l-29.6-21.8-14.3 13.7c-1.6 1.6-2.9 2.9-6 2.9l2.1-30.3 55.2-49.9c2.4-2.1-.5-3.3-3.7-1.2l-68.2 43-29.4-9.2c-6.4-2-6.5-6.4 1.3-9.5l114.9-44.3c5.3-2 9.9 1.3 8.1 9.7z"/></svg></a><a class="brand" href="#topo"><span class="brand-mark">777</span><span>SINAIS777EQUIPE</span></a><div class="timer">SINAIS777EQUIPE - Atualização em <b id="countdownTop">--:--</b></div><button class="icon-btn" type="button" aria-label="Mensagens">▣</button><button class="icon-btn vip" type="button" aria-label="VIP">VIP</button></div></header>
     <main class="main" id="topo">{% if configuracao.banner.ativo %}<a class="managed-banner" href="{{ configuracao.banner.link or '#' }}">{% if configuracao.banner.imagem %}<img src="{{ configuracao.banner.imagem }}" alt="Banner principal">{% endif %}<div><strong>SINAIS777EQUIPE</strong><span>{{ configuracao.banner.texto }}</span></div></a>{% endif %}<div class="timer-mobile">Atualização dos sinais em <b id="countdownTopMobile">--:--</b></div>
         <section class="hero-carousel" id="lancamentos"><div class="hero-track">{% if configuracao.banner.ativo and configuracao.banner.imagem %}<a class="hero-card" href="{{ configuracao.banner.link or '#' }}" target="_blank" rel="noopener"><img src="{{ configuracao.banner.imagem }}" alt="Banner principal"></a>{% endif %}{% for plataforma in configuracao.plataformas %}<a class="hero-card" href="{{ plataforma.link or '#' }}" target="_blank" rel="noopener">{% if plataforma.imagem %}<img src="{{ plataforma.imagem }}" alt="Banner da plataforma">{% else %}<span>PLATAFORMA</span>{% endif %}</a>{% endfor %}{% if configuracao.banner.ativo and configuracao.banner.imagem %}<a class="hero-card" href="{{ configuracao.banner.link or '#' }}" target="_blank" rel="noopener"><img src="{{ configuracao.banner.imagem }}" alt="Banner principal"></a>{% endif %}{% for plataforma in configuracao.plataformas %}<a class="hero-card" href="{{ plataforma.link or '#' }}" target="_blank" rel="noopener">{% if plataforma.imagem %}<img src="{{ plataforma.imagem }}" alt="Banner da plataforma">{% else %}<span>PLATAFORMA</span>{% endif %}</a>{% endfor %}</div></section>
-        <section class="platform-dance"><div class="platform-showcase">{% for plataforma in configuracao.plataformas %}<a class="platform-card" href="{{ plataforma.link or '#' }}" target="_blank" rel="noopener">{% if plataforma.imagem %}<img src="{{ plataforma.imagem }}" alt="Logo da plataforma" title="Abrir plataforma">{% else %}<span>ABRIR</span>{% endif %}</a>{% endfor %}</div></section>
+        <div class="platform-picker-overlay" id="platformPickerOverlay" hidden>
+            <section class="platform-picker-dialog" role="dialog" aria-modal="true" aria-labelledby="platformPickerTitle">
+                <button class="platform-picker-close" id="closePlatformPicker" type="button" aria-label="Fechar roleta">×</button>
+                <section class="platform-dance" id="plataformas" aria-labelledby="platformPickerTitle">
+                    <h2 class="platform-picker-title" id="platformPickerTitle">Gire e encontre sua plataforma</h2>
+                    <p class="platform-picker-hint">Puxe a alavanca para descobrir uma plataforma. Todas terão sua vez antes de repetir.</p>
+                    {% set platform_state = namespace(total=0) %}
+                    {% for plataforma in configuracao.plataformas %}
+                        {% if plataforma.link and plataforma.imagem %}
+                            {% set platform_state.total = platform_state.total + 1 %}
+                        {% endif %}
+                    {% endfor %}
+                    <div class="platform-machine slot-machine" id="platformMachine" {% if platform_state.total == 0 %}hidden{% endif %}>
+                        <div class="slot-machine-top"><span>777</span><strong>SUA SORTE AQUI</strong></div>
+                        <div class="platform-showcase" aria-label="Roleta de plataformas">
+                            <div class="platform-reel"><img class="platform-reel-image" alt="Logo da plataforma"></div>
+                            <div class="platform-reel"><img class="platform-reel-image" alt="Logo da plataforma"></div>
+                            <div class="platform-reel"><img class="platform-reel-image" alt="Logo da plataforma"></div>
+                        </div>
+                        <button class="platform-lever" id="spinPlatformButton" type="button" aria-label="Puxar a alavanca e girar" {% if platform_state.total == 0 %}disabled{% endif %}>
+                            <span class="lever-rail" aria-hidden="true"><span class="lever-arm"></span><span class="lever-knob"></span><span class="lever-base"></span></span>
+                            <span class="lever-copy">GIRAR</span>
+                        </button>
+                    </div>
+                    <p class="platform-spin-status" id="platformSpinStatus" aria-live="polite" {% if platform_state.total == 0 %}hidden{% endif %}>Puxe a alavanca para começar!</p>
+                    <p class="platform-empty" id="platformEmpty" {% if platform_state.total > 0 %}hidden{% endif %}>Cadastre plataformas com logo e link no painel para ativar a roleta.</p>
+                </section>
+            </section>
+        </div>
+        <div class="platform-modal-overlay" id="platformModal" hidden>
+            <section class="platform-modal" role="dialog" aria-modal="true" aria-labelledby="platformModalTitle">
+                <button class="platform-modal-close" id="closePlatformModal" type="button" aria-label="Fechar">×</button>
+                <div class="platform-modal-logo-wrap"><img class="platform-modal-logo" id="platformModalLogo" alt=""></div>
+                <h2 id="platformModalTitle">Sua plataforma da sorte</h2>
+                <p id="platformModalMessage">Essa plataforma combina com a sua vibe de hoje!</p>
+                <div class="platform-modal-actions">
+                    <a id="openPlatformLink" href="#" target="_blank" rel="noopener">Abrir plataforma</a>
+                    <button id="dismissPlatformModal" type="button">Fechar</button>
+                </div>
+            </section>
+        </div>
         <section class="platforms"><div class="feedback-wrap"><h3 class="feedback-title">Feedbacks dos Jogadores</h3><div class="feedback-stories" id="feedbackStories"></div></div></section>
         <nav class="site-nav" aria-label="Navegação do catálogo"><a href="#catalogo">⌂ Home</a><a href="#gestao-banca" id="openBank" onclick="document.getElementById('gestao-banca').hidden=false; return false;">▣ Gestão de banca</a><a href="#indique" id="openReferral" onclick="document.getElementById('indique').hidden=false; return false;">♧ Indique amigos</a><a href="#como-jogar" id="openHow" onclick="document.getElementById('como-jogar').hidden=false; return false;">ⓘ Como jogar</a><a href="{{ configuracao.telegram.link if configuracao.telegram.ativo else '#catalogo' }}">◌ Telegram</a></nav>
         <section class="tools"><label class="search"><span>⌕</span><input id="search" type="search" placeholder="Pesquise o jogo aqui..." autocomplete="off"></label><button class="filter" id="fav" type="button" aria-label="Filtrar favoritos">♡</button><button class="filter" type="button" aria-label="Filtros">☷</button></section>
@@ -682,6 +790,12 @@
             </div>
         </div>
         {% if configuracao.whatsapp.ativo|default(false) and configuracao.whatsapp.link %}<div class="whatsapp-float-wrap"><a class="whatsapp-float" href="{{ configuracao.whatsapp.link }}" target="_blank" rel="noopener" aria-label="Abrir canal do WhatsApp"><svg viewBox="0 0 32 32" width="28" height="28" fill="currentColor"><path d="M16.004 3C9.376 3 4 8.373 4 15c0 2.31.65 4.47 1.78 6.31L4 29l7.86-1.75A11.94 11.94 0 0 0 16.004 27C22.632 27 28 21.627 28 15S22.632 3 16.004 3zm0 21.75c-1.94 0-3.75-.57-5.27-1.55l-.38-.24-4.66 1.04 1.05-4.55-.25-.39A9.7 9.7 0 0 1 5.25 15c0-5.93 4.82-10.75 10.75-10.75S26.75 9.07 26.75 15 21.93 24.75 16.004 24.75zm5.98-8.13c-.33-.16-1.93-.95-2.23-1.06-.3-.11-.52-.16-.74.16-.22.33-.85 1.06-1.04 1.27-.19.22-.38.24-.71.08-.33-.16-1.4-.51-2.66-1.64-.98-.87-1.65-1.95-1.84-2.28-.19-.33-.02-.5.14-.67.15-.15.33-.38.5-.57.16-.19.22-.33.33-.55.11-.22.05-.41-.03-.57-.08-.16-.74-1.78-1.01-2.44-.27-.64-.54-.55-.74-.56-.19-.01-.41-.01-.63-.01-.22 0-.57.08-.87.41-.3.33-1.14 1.11-1.14 2.72s1.17 3.16 1.33 3.38c.16.22 2.3 3.52 5.58 4.93.78.34 1.39.54 1.86.69.78.25 1.5.21 2.06.13.63-.09 1.93-.79 2.2-1.55.27-.76.27-1.41.19-1.55-.08-.14-.3-.22-.63-.38z"/></svg></a><a class="whatsapp-invite" href="{{ configuracao.whatsapp.link }}" target="_blank" rel="noopener">{{ configuracao.whatsapp.texto|default('Entre no canal de achadinhos') }}</a></div>{% endif %}{% if configuracao.telegram.ativo and configuracao.telegram.link %}<a class="telegram-float" href="{{ configuracao.telegram.link }}" target="_blank" rel="noopener" aria-label="Abrir Telegram"><svg viewBox="0 0 240 240" width="28" height="28" fill="currentColor"><path d="M120 0C53.7 0 0 53.7 0 120s53.7 120 120 120 120-53.7 120-120S186.3 0 120 0zm55.6 82.1-19.2 90.5c-1.4 6.5-5.3 8.1-10.7 5l-29.6-21.8-14.3 13.7c-1.6 1.6-2.9 2.9-6 2.9l2.1-30.3 55.2-49.9c2.4-2.1-.5-3.3-3.7-1.2l-68.2 43-29.4-9.2c-6.4-2-6.5-6.4 1.3-9.5l114.9-44.3c5.3-2 9.9 1.3 8.1 9.7z"/></svg></a>{% endif %}
+        <div class="fortune-float-wrap" id="fortuneFloatWrap">
+            <button class="fortune-float-close" id="hideFortuneFloat" type="button" aria-label="Ocultar o balão Sua Sorte Aqui" title="Ocultar balão">×</button>
+            <button class="fortune-float" id="openPlatformPicker" type="button" aria-label="Abrir a roleta Sua Sorte Aqui">
+                <img src="{{ url_for('static', filename='images/sua-sorte-aqui.png') }}" alt="">
+            </button>
+        </div>
         <div class="how-overlay" id="como-jogar" hidden><div class="how-modal"><button class="how-close" id="closeHow" type="button" aria-label="Fechar" onclick="document.getElementById('como-jogar').hidden=true;">×</button><div class="how-copy"><h2>Como ler os gráficos</h2><p>As barras mostram o nível relativo de cada indicador exibido no card do jogo.</p><div class="legend"><div class="legend-item"><span class="legend-dot green"></span><div><strong>Verde · muito bom</strong>Indicador em faixa alta.</div></div><div class="legend-item"><span class="legend-dot yellow"></span><div><strong>Amarelo · razoável</strong>Indicador em faixa intermediária.</div></div><div class="legend-item"><span class="legend-dot red"></span><div><strong>Vermelho · baixo</strong>Indicador em faixa baixa.</div></div></div><div class="legend-note">A leitura serve para comparar os cards entre si. Jogue com responsabilidade e respeite os limites da sua banca.</div></div></div></div><div class="referral-overlay" id="indique" hidden><div class="referral-modal"><button class="referral-close" type="button" aria-label="Fechar" onclick="document.getElementById('indique').hidden=true;">×</button><div class="referral-copy"><h2>Indique o site</h2><p>Apresente aos seus amigos este catálogo de jogos com sinais e indicadores para acompanhar as informações dos seus jogos favoritos.</p><div class="share-link"><input id="siteLink" type="text" readonly><button class="copy-link" id="copyLink" type="button">Copiar</button></div><div class="share-status" id="shareStatus"></div></div></div></div>
         <div class="play-overlay" id="playChoice" hidden><div class="play-modal"><button class="play-close" id="closePlay" type="button" aria-label="Fechar">×</button><div class="play-copy"><h2 id="playTitle">Jogar agora</h2><p>Escolha uma opção para continuar. As quantidades de giros são sugestões aleatórias e não garantem resultado.</p><div class="play-options"><button class="play-option" id="platformOption" type="button">Ir para uma plataforma cadastrada</button><button class="play-option" id="spinOption" type="button">Gerar quantidade de giros</button></div><div class="play-result" id="playResult"></div></div></div></div>
         <div class="bank-overlay" id="gestao-banca" hidden><div class="bank-modal"><button class="bank-close" id="closeBank" type="button" aria-label="Fechar">×</button><h2>Gestão de banca</h2><p>Planeje uma sessão dentro de um limite definido e acompanhe o orçamento disponível.</p><div class="bank-fields"><label>Banca da sessão (R$)<input id="bankInitial" type="number" min="0" step="0.01" placeholder="100,00"></label><label>Limite de perda (R$)<input id="bankLimit" type="number" min="0" step="0.01" placeholder="20,00"></label><label>Valor por giro (R$)<input id="bankStake" type="number" min="0.01" step="0.01" placeholder="0,40"></label><label>Valor utilizado (R$)<input id="bankUsed" type="number" min="0" step="0.01" placeholder="0,00"></label></div><button class="bank-calculate" id="calculateBank" type="button">Calcular sessão</button><div class="bank-result"><div>Saldo restante<strong id="bankBalance">R$ --</strong></div><div>Giros planejados<strong id="bankSpins">--</strong></div><div>Limite de parada<strong id="bankStop">R$ --</strong></div></div><p class="bank-warning">Use somente um valor que você pode perder. Aposta não é investimento.</p></div></div><button class="back-top" id="backTop" type="button" aria-label="Voltar ao topo">↑</button>
@@ -736,6 +850,152 @@
         const pageData = pageDataNode ? JSON.parse(pageDataNode.textContent || '{}') : {};
         const stories24h = Array.isArray(pageData.stories) ? pageData.stories : [];
         const plataformasCadastradas = Array.isArray(pageData.plataformas) ? pageData.plataformas : [];
+        const platformMachine = document.getElementById('platformMachine');
+        const platformReelImages = [...document.querySelectorAll('.platform-reel-image')];
+        const spinPlatformButton = document.getElementById('spinPlatformButton');
+        const platformSpinStatus = document.getElementById('platformSpinStatus');
+        const platformEmpty = document.getElementById('platformEmpty');
+        const platformPickerOverlay = document.getElementById('platformPickerOverlay');
+        const openPlatformPickerButton = document.getElementById('openPlatformPicker');
+        const closePlatformPickerButton = document.getElementById('closePlatformPicker');
+        const fortuneFloatWrap = document.getElementById('fortuneFloatWrap');
+        const hideFortuneFloatButton = document.getElementById('hideFortuneFloat');
+        const platformModal = document.getElementById('platformModal');
+        const platformModalLogo = document.getElementById('platformModalLogo');
+        const platformModalMessage = document.getElementById('platformModalMessage');
+        const openPlatformLink = document.getElementById('openPlatformLink');
+        let platformModalOpener = null;
+        let platformPickerOpener = null;
+        function urlHttpValida(valor) {
+            try {
+                const url = new URL(valor, window.location.href);
+                return url.protocol === 'https:' || url.protocol === 'http:' ? url.href : '';
+            } catch {
+                return '';
+            }
+        }
+        const plataformasParaSorteio = plataformasCadastradas
+            .filter(plataforma => plataforma && typeof plataforma.link === 'string' && typeof plataforma.imagem === 'string' && plataforma.imagem.trim())
+            .map(plataforma => ({ link: urlHttpValida(plataforma.link.trim()), imagem: plataforma.imagem.trim() }))
+            .filter(plataforma => plataforma.link);
+        let filaSorteioPlataformas = [];
+        let ultimaPlataformaSorteada = -1;
+        function mostrarLogoNosReels(plataforma) {
+            platformReelImages.forEach(imagem => {
+                imagem.src = plataforma.imagem;
+                imagem.alt = 'Logo da plataforma sorteada';
+            });
+        }
+        function sortearProximaPlataforma() {
+            if (!filaSorteioPlataformas.length) {
+                filaSorteioPlataformas = plataformasParaSorteio.map((_, indice) => indice);
+                for (let indice = filaSorteioPlataformas.length - 1; indice > 0; indice -= 1) {
+                    const destino = Math.floor(Math.random() * (indice + 1));
+                    [filaSorteioPlataformas[indice], filaSorteioPlataformas[destino]] = [filaSorteioPlataformas[destino], filaSorteioPlataformas[indice]];
+                }
+                if (filaSorteioPlataformas.length > 1 && filaSorteioPlataformas[0] === ultimaPlataformaSorteada) {
+                    const destino = 1 + Math.floor(Math.random() * (filaSorteioPlataformas.length - 1));
+                    [filaSorteioPlataformas[0], filaSorteioPlataformas[destino]] = [filaSorteioPlataformas[destino], filaSorteioPlataformas[0]];
+                }
+            }
+            ultimaPlataformaSorteada = filaSorteioPlataformas.shift();
+            return plataformasParaSorteio[ultimaPlataformaSorteada];
+        }
+        function abrirResultadoPlataforma(plataforma) {
+            if (!platformModal || !platformModalLogo || !openPlatformLink || !platformModalMessage) return;
+            platformModalOpener = spinPlatformButton;
+            platformModalLogo.src = plataforma.imagem;
+            platformModalLogo.alt = 'Logo da plataforma sorteada';
+            openPlatformLink.href = plataforma.link;
+            openPlatformLink.hidden = false;
+            platformModalMessage.textContent = 'Essa plataforma combina com a sua vibe de hoje!';
+            platformModal.hidden = false;
+            document.body.style.overflow = 'hidden';
+            document.getElementById('closePlatformModal')?.focus();
+        }
+        function fecharPlatformModal() {
+            if (!platformModal) return;
+            platformModal.hidden = true;
+            document.body.style.overflow = platformPickerOverlay && !platformPickerOverlay.hidden ? 'hidden' : '';
+            platformModalOpener?.focus();
+            platformModalOpener = null;
+        }
+        openPlatformPickerButton?.addEventListener('click', () => {
+            if (!platformPickerOverlay) return;
+            platformPickerOpener = openPlatformPickerButton;
+            platformPickerOverlay.hidden = false;
+            document.body.style.overflow = 'hidden';
+            closePlatformPickerButton?.focus();
+        });
+        hideFortuneFloatButton?.addEventListener('click', () => {
+            if (fortuneFloatWrap) fortuneFloatWrap.hidden = true;
+        });
+        function fecharPlatformPicker() {
+            if (!platformPickerOverlay) return;
+            if (platformModal && !platformModal.hidden) {
+                platformModal.hidden = true;
+                platformModalOpener = null;
+            }
+            platformPickerOverlay.hidden = true;
+            document.body.style.overflow = '';
+            platformPickerOpener?.focus();
+            platformPickerOpener = null;
+        }
+        closePlatformPickerButton?.addEventListener('click', fecharPlatformPicker);
+        platformPickerOverlay?.addEventListener('click', event => {
+            if (event.target === platformPickerOverlay) fecharPlatformPicker();
+        });
+        if (plataformasParaSorteio.length) {
+            mostrarLogoNosReels(plataformasParaSorteio[0]);
+        } else {
+            if (platformMachine) platformMachine.hidden = true;
+            if (spinPlatformButton) spinPlatformButton.disabled = true;
+            if (platformSpinStatus) platformSpinStatus.hidden = true;
+            if (platformEmpty) platformEmpty.hidden = false;
+        }
+        spinPlatformButton?.addEventListener('click', () => {
+            if (!platformMachine || !plataformasParaSorteio.length || spinPlatformButton.disabled) return;
+            const resultado = sortearProximaPlataforma();
+            spinPlatformButton.disabled = true;
+            platformMachine.classList.add('is-spinning');
+            if (platformSpinStatus) platformSpinStatus.textContent = 'Girando...';
+            const finalizarGiro = () => {
+                mostrarLogoNosReels(resultado);
+                platformMachine.classList.remove('is-spinning');
+                spinPlatformButton.disabled = false;
+                if (platformSpinStatus) platformSpinStatus.textContent = 'Resultado sorteado. Gire novamente para sortear outra plataforma.';
+                abrirResultadoPlataforma(resultado);
+            };
+            if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+                finalizarGiro();
+                return;
+            }
+            let quadro = 0;
+            function animarGiro() {
+                if (quadro >= 28) {
+                    finalizarGiro();
+                    return;
+                }
+                platformReelImages.forEach(imagem => {
+                    const plataforma = plataformasParaSorteio[Math.floor(Math.random() * plataformasParaSorteio.length)];
+                    imagem.src = plataforma.imagem;
+                    imagem.alt = 'Logo de uma plataforma cadastrada';
+                });
+                quadro += 1;
+                window.setTimeout(animarGiro, 55 + quadro * 4);
+            }
+            animarGiro();
+        });
+        document.getElementById('closePlatformModal')?.addEventListener('click', fecharPlatformModal);
+        document.getElementById('dismissPlatformModal')?.addEventListener('click', fecharPlatformModal);
+        platformModal?.addEventListener('click', event => {
+            if (event.target === platformModal) fecharPlatformModal();
+        });
+        document.addEventListener('keydown', event => {
+            if (event.key !== 'Escape') return;
+            if (platformModal && !platformModal.hidden) fecharPlatformModal();
+            else if (platformPickerOverlay && !platformPickerOverlay.hidden) fecharPlatformPicker();
+        });
         const gerarCodigoDemonstrativo = () => {
             const caracteres = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789';
             let codigo = '#';
@@ -1058,7 +1318,7 @@
         seasonalSky.className = 'seasonal-sky';
         seasonalSky.setAttribute('aria-hidden', 'true');
         document.body.appendChild(seasonalSky);
-        const seasonalPlatforms = document.querySelectorAll('.platform-dance .platform-card, .telegram-float, .whatsapp-float');
+        const seasonalPlatforms = document.querySelectorAll('.platform-dance .platform-reel, .telegram-float, .whatsapp-float');
         const seasonalSnowColors = ['#ffffff', '#ffffff', '#e33b4c', '#31a56b', '#d2a83c'];
         let currentSeason = null;
         function atualizarDecoracaoSazonal() {
