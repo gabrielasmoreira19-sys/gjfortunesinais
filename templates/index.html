@@ -603,12 +603,13 @@
         .platform-lever { position:absolute; top:50%; right:-4px; width:70px; height:190px; padding:0; transform:translateY(-43%); border:0; background:transparent; cursor:pointer; }
         .platform-lever:disabled { cursor:not-allowed; opacity:.6; }
         .lever-rail { position:absolute; inset:0; display:block; }
-        .lever-base { position:absolute; right:9px; bottom:17px; width:47px; height:24px; border:2px solid #9a6b22; border-radius:8px 8px 13px 13px; background:linear-gradient(180deg,#ffdf75,#c88a25); box-shadow:0 4px 5px #0e2e45aa; }
-        .lever-arm { position:absolute; right:28px; bottom:36px; width:11px; height:112px; transform:rotate(-13deg); transform-origin:50% 100%; border:1px solid #9d722c; border-radius:8px; background:linear-gradient(90deg,#f3e5b2,#fff,#aa833d); box-shadow:1px 2px 4px #0b2d42aa; }
-        .lever-knob { position:absolute; top:9px; right:11px; width:42px; height:42px; border:3px solid #f8e394; border-radius:50%; background:radial-gradient(circle at 32% 28%,#fffae7,#df3c4c 39%,#9f172b 76%,#5f1020); box-shadow:0 4px 8px #0c2e45aa,inset -3px -4px 6px #58112088; }
-        .lever-copy { position:absolute; right:4px; bottom:-5px; left:4px; color:#fff1b4; font-size:10px; font-weight:900; letter-spacing:.5px; text-shadow:0 1px 2px #173a53; }
-        .platform-machine.is-spinning .lever-arm { animation:leverPull .22s ease-in-out infinite alternate; }
-        @keyframes leverPull { to { transform:rotate(28deg); } }
+        .lever-track { position:absolute; top:37px; right:25px; width:19px; height:105px; border:1px solid #d9c477; border-radius:12px; background:linear-gradient(90deg,#16405b,#f9edbd 25%,#80642d 48%,#f6d978 72%,#547385); box-shadow:inset 0 0 0 3px #ffffff24,0 2px 5px #0e2e45aa; }
+        .lever-base { position:absolute; right:10px; bottom:18px; width:48px; height:24px; border:2px solid #9a6b22; border-radius:8px 8px 13px 13px; background:linear-gradient(180deg,#fff0ae 0%,#e0bd5e 45%,#ad7721 100%); box-shadow:inset 0 2px 2px #fff8d8,0 4px 5px #0e2e45aa; }
+        .lever-arm { position:absolute; right:29px; bottom:37px; width:11px; height:108px; transform:rotate(-13deg); transform-origin:50% 100%; border:1px solid #84672e; border-radius:8px; background:linear-gradient(90deg,#8f6c2d 0%,#fff5cd 32%,#dbb755 72%,#826027 100%); box-shadow:1px 2px 4px #0b2d42aa; }
+        .lever-knob { position:absolute; top:-34px; left:50%; width:40px; height:40px; transform:translateX(-50%); border:3px solid #f8e394; border-radius:50%; background:radial-gradient(circle at 32% 25%,#fff8e6 0%,#ee5961 25%,#c71f39 57%,#741326 100%); box-shadow:0 4px 8px #0c2e45aa,inset 1px 2px 3px #fff8d888,inset -4px -5px 7px #581120aa; }
+        .lever-copy { position:absolute; right:3px; bottom:-5px; left:3px; color:#fff1b4; font-size:9px; font-weight:900; letter-spacing:1px; text-shadow:0 1px 2px #173a53; }
+        .platform-machine.is-spinning .lever-arm { animation:leverPull .28s cubic-bezier(.4,0,.2,1) infinite alternate; }
+        @keyframes leverPull { to { transform:rotate(25deg); } }
         .platform-lever:hover:not(:disabled) .lever-knob { filter:brightness(1.12); }
         .platform-spin-status { min-height:16px; margin:12px 0 0; color:#526a7a; font-size:11px; }
         .platform-empty { padding:18px 8px 8px; color:#526a7a; font-size:12px; }
@@ -706,7 +707,7 @@
                             <div class="platform-reel"><img class="platform-reel-image" alt="Logo da plataforma"></div>
                         </div>
                         <button class="platform-lever" id="spinPlatformButton" type="button" aria-label="Puxar a alavanca e girar" {% if platform_state.total == 0 %}disabled{% endif %}>
-                            <span class="lever-rail" aria-hidden="true"><span class="lever-arm"></span><span class="lever-knob"></span><span class="lever-base"></span></span>
+                            <span class="lever-rail" aria-hidden="true"><span class="lever-track"></span><span class="lever-base"></span><span class="lever-arm"><span class="lever-knob"></span></span></span>
                             <span class="lever-copy">GIRAR</span>
                         </button>
                     </div>
