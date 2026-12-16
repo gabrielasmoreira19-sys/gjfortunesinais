@@ -582,37 +582,44 @@
         @keyframes seasonal-sparkle {
             to { opacity:.22; transform:scale(.65) rotate(30deg); }
         }
-        .platform-picker-overlay { position:fixed; inset:0; z-index:40; display:grid; place-items:center; padding:16px; background:#0b1525b8; }
+        .platform-picker-overlay { position:fixed; inset:0; z-index:40; display:grid; place-items:center; padding:16px; background:#080615dc; backdrop-filter:blur(7px); }
         .platform-picker-overlay[hidden] { display:none !important; }
-        .platform-picker-dialog { position:relative; width:min(620px,100%); max-height:calc(100dvh - 32px); overflow:auto; border:1px solid #d8c17d; border-radius:24px; background:linear-gradient(150deg,#fff,#f0f9fc); color:#18344b; box-shadow:0 24px 70px #112c4566; }
-        .platform-picker-close { position:absolute; top:10px; right:10px; z-index:2; display:grid; place-items:center; width:36px; height:36px; border:1px solid #d5e7ee; border-radius:50%; background:#fff; color:#31566b; cursor:pointer; font-size:21px; }
-        .platform-dance { width:auto; max-width:none; margin:0; padding:27px 24px 22px; overflow:visible; border:0; border-radius:24px; background:transparent; box-shadow:none; text-align:center; }
-        .platform-picker-title { margin:0; color:#a17c38; font-family:'Barlow Condensed',sans-serif; font-size:26px; text-transform:uppercase; }
-        .platform-picker-hint { margin:5px 0 0; color:#526a7a; font-size:12px; line-height:1.45; }
+        .platform-picker-dialog { position:relative; width:min(700px,100%); max-height:calc(100dvh - 32px); overflow:auto; border:1px solid #f1ce67; border-radius:26px; background:radial-gradient(ellipse at 50% 0%,#4a1b50 0,#21102f 48%,#100c20 100%); color:#fff5d9; box-shadow:0 28px 90px #000c,0 0 36px #f2b83e44,inset 0 0 0 4px #ffffff12; }
+        .platform-picker-close { position:absolute; top:10px; right:10px; z-index:2; display:grid; place-items:center; width:36px; height:36px; border:1px solid #f1cf73; border-radius:50%; background:#2b1237; color:#ffe8a1; box-shadow:0 0 12px #f5bf4a44; cursor:pointer; font-size:21px; }
+        .platform-dance { width:auto; max-width:none; margin:0; padding:32px 28px 25px; overflow:visible; border:0; border-radius:26px; background:transparent; box-shadow:none; text-align:center; }
+        .platform-picker-overlay .platform-dance { border-color:transparent !important; background:transparent !important; box-shadow:none !important; }
+        .platform-picker-title { margin:0; color:#ffdf83; font-family:'Barlow Condensed',sans-serif; font-size:28px; text-shadow:0 0 15px #f3b73c66; text-transform:uppercase; }
+        .platform-picker-hint { margin:5px 0 0; color:#e7d8b5; font-size:12px; line-height:1.45; }
         .platform-machine[hidden] { display:none !important; }
-        .slot-machine { position:relative; width:min(520px,100%); margin:18px auto 0; padding:17px 76px 17px 17px; border:7px solid #d2b354; border-radius:25px; background:linear-gradient(145deg,#1d6590,#124263 52%,#0d344f); box-shadow:inset 0 0 0 3px #f6e5a5,0 12px 24px #204a6038; }
-        .slot-machine-top { display:flex; align-items:center; justify-content:center; gap:10px; margin:0 0 12px; color:#fff1b4; font-family:'Barlow Condensed',sans-serif; font-size:16px; font-weight:800; letter-spacing:1px; text-shadow:0 2px 3px #102f49; }
-        .slot-machine-top span { color:#f9dd79; font-size:23px; letter-spacing:2px; }
-        .platform-dance .platform-showcase { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:7px; width:100%; margin:0; padding:8px; overflow:hidden; border:1px solid #bca45c; border-radius:15px; background:linear-gradient(180deg,#b8cad0,#fff 18%,#eaf3f6 84%,#879aa1); box-shadow:inset 0 2px 8px #112b3a44; }
-        .platform-reel { position:relative; display:grid; place-items:center; min-width:0; min-height:105px; padding:7px; overflow:hidden; border:2px solid #e6d58f; border-radius:11px; background:#fff; box-shadow:inset 0 0 0 3px #f1f8fa,0 3px 6px #19344944; }
+        .slot-machine { position:relative; width:min(580px,100%); margin:22px auto 0; padding:25px 91px 22px 24px; border:6px solid #e6b83f; border-radius:34px 34px 28px 28px; background:radial-gradient(ellipse at 50% 0%,#67205766,transparent 54%),linear-gradient(145deg,#4a164e,#251033 54%,#100d21); box-shadow:inset 0 0 0 2px #fff0a5,inset 0 0 24px #f0a22f4d,0 0 0 3px #7f5418,0 0 24px #ffc84f55,0 15px 34px #080611bb; }
+        .slot-machine::before { position:absolute; inset:5px; border:1px solid #fff0a577; border-radius:26px 26px 20px 20px; box-shadow:inset 0 0 18px #ffc64b1c; content:''; pointer-events:none; }
+        .slot-machine-top { position:relative; display:grid; place-items:center; min-height:110px; margin:0 0 16px; padding:8px 18px; overflow:hidden; border:2px solid #f8d76e; border-radius:20px; background:linear-gradient(145deg,#581556,#2b1039 60%,#1b0d2b); box-shadow:inset 0 0 0 2px #fff3a31f,inset 0 0 18px #ee9d3566,0 5px 15px #100918aa; }
+        .slot-machine-top::before,.slot-machine-top::after { position:absolute; right:15px; left:15px; height:9px; background:radial-gradient(circle,#fff4c0 0 2px,#ffc448 3px,transparent 5px) 0 0/22px 9px repeat-x; content:''; filter:drop-shadow(0 0 4px #ffd85c); }
+        .slot-machine-top::before { top:3px; }
+        .slot-machine-top::after { bottom:3px; }
+        .slot-machine-top img { display:block; width:min(390px,94%); height:96px; border-radius:12px; object-fit:cover; object-position:center 49%; filter:drop-shadow(0 0 9px #ffbd47aa); }
+        .platform-dance .platform-showcase { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:7px; width:100%; margin:0; padding:9px; overflow:hidden; border:2px solid #e9c65e; border-radius:17px; background:linear-gradient(180deg,#180b26,#31133d 50%,#150b23); box-shadow:inset 0 0 16px #f4c45033,0 0 14px #f5bd4944; }
+        .platform-reel { position:relative; display:grid; place-items:center; min-width:0; min-height:105px; padding:7px; overflow:hidden; border:2px solid #e8c568; border-radius:12px; background:linear-gradient(155deg,#fff6d9,#fff 45%,#f4e9c8); box-shadow:inset 0 0 0 3px #ffffffa6,0 0 10px #ffc84f3d,0 3px 7px #100918aa; }
         .platform-reel img { display:block; width:min(100%,98px); height:86px; object-fit:contain; filter:drop-shadow(0 4px 4px #174b7044); }
         .platform-machine.is-spinning .platform-reel { animation:platformReelPulse .16s ease-in-out infinite alternate; }
         .platform-machine.is-spinning .platform-reel img { animation:platformReelImage .16s ease-in-out infinite alternate; filter:blur(1px) drop-shadow(0 5px 4px #174b7044); }
         @keyframes platformReelPulse { to { transform:translateY(-3px); } }
         @keyframes platformReelImage { to { transform:translateY(5px); opacity:.72; } }
-        .platform-lever { position:absolute; top:50%; right:-4px; width:70px; height:190px; padding:0; transform:translateY(-43%); border:0; background:transparent; cursor:pointer; }
+        .platform-lever { position:absolute; top:50%; right:-10px; width:82px; height:215px; padding:0; transform:translateY(-43%); border:0; background:transparent; cursor:pointer; }
         .platform-lever:disabled { cursor:not-allowed; opacity:.6; }
         .lever-rail { position:absolute; inset:0; display:block; }
-        .lever-track { position:absolute; top:37px; right:25px; width:19px; height:105px; border:1px solid #d9c477; border-radius:12px; background:linear-gradient(90deg,#16405b,#f9edbd 25%,#80642d 48%,#f6d978 72%,#547385); box-shadow:inset 0 0 0 3px #ffffff24,0 2px 5px #0e2e45aa; }
-        .lever-base { position:absolute; right:10px; bottom:18px; width:48px; height:24px; border:2px solid #9a6b22; border-radius:8px 8px 13px 13px; background:linear-gradient(180deg,#fff0ae 0%,#e0bd5e 45%,#ad7721 100%); box-shadow:inset 0 2px 2px #fff8d8,0 4px 5px #0e2e45aa; }
-        .lever-arm { position:absolute; right:29px; bottom:37px; width:11px; height:108px; transform:rotate(-13deg); transform-origin:50% 100%; border:1px solid #84672e; border-radius:8px; background:linear-gradient(90deg,#8f6c2d 0%,#fff5cd 32%,#dbb755 72%,#826027 100%); box-shadow:1px 2px 4px #0b2d42aa; }
-        .lever-knob { position:absolute; top:-34px; left:50%; width:40px; height:40px; transform:translateX(-50%); border:3px solid #f8e394; border-radius:50%; background:radial-gradient(circle at 32% 25%,#fff8e6 0%,#ee5961 25%,#c71f39 57%,#741326 100%); box-shadow:0 4px 8px #0c2e45aa,inset 1px 2px 3px #fff8d888,inset -4px -5px 7px #581120aa; }
-        .lever-copy { position:absolute; right:3px; bottom:-5px; left:3px; color:#fff1b4; font-size:9px; font-weight:900; letter-spacing:1px; text-shadow:0 1px 2px #173a53; }
+        .lever-track { position:absolute; top:39px; right:29px; width:23px; height:133px; border:2px solid #f1cf6d; border-radius:14px; background:linear-gradient(90deg,#291039,#704a20 23%,#ffe8a0 42%,#9a681b 66%,#32113c); box-shadow:inset 0 0 0 4px #311336,0 0 12px #f1b645aa; }
+        .lever-base { position:absolute; right:9px; bottom:18px; width:58px; height:30px; border:2px solid #f8db77; border-radius:9px 9px 16px 16px; background:linear-gradient(180deg,#fff3b7 0%,#e2b949 48%,#8d5516 100%); box-shadow:inset 0 2px 3px #fff8d8,0 5px 8px #080611aa; }
+        .lever-pivot { position:absolute; right:25px; bottom:29px; width:28px; height:28px; border:3px solid #ffe596; border-radius:50%; background:radial-gradient(circle at 32% 27%,#fff8cf,#e0a934 58%,#754412); box-shadow:0 0 10px #ffc84f88,0 3px 5px #080611aa; }
+        .lever-arm { position:absolute; right:34px; bottom:40px; width:14px; height:122px; transform:rotate(-15deg); transform-origin:50% 100%; border:1px solid #8a5d21; border-radius:9px; background:linear-gradient(90deg,#684118 0%,#ffe9a1 28%,#fff8db 40%,#d4a638 72%,#704418 100%); box-shadow:1px 2px 5px #080611cc,0 0 8px #ffcd5b55; }
+        .lever-knob { position:absolute; top:-42px; right:auto; left:50%; width:49px; height:49px; transform:translateX(-50%); border:4px solid #ffe18a; border-radius:50%; background:radial-gradient(circle at 30% 23%,#fff8e9 0%,#ff7b71 18%,#dc273e 48%,#781026 82%,#4a1021 100%); box-shadow:0 0 0 3px #9e6d21,0 0 16px #ffbd4faa,0 5px 10px #080611cc,inset 1px 2px 4px #fff9d8aa,inset -5px -6px 9px #4c0a1a99; }
+        .lever-copy { position:absolute; right:3px; bottom:-5px; left:3px; color:#ffdf88; font-size:9px; font-weight:900; letter-spacing:1px; text-shadow:0 0 7px #ffc84f,0 1px 2px #080611; }
         .platform-machine.is-spinning .lever-arm { animation:leverPull .28s cubic-bezier(.4,0,.2,1) infinite alternate; }
         @keyframes leverPull { to { transform:rotate(25deg); } }
-        .platform-lever:hover:not(:disabled) .lever-knob { filter:brightness(1.12); }
-        .platform-spin-status { min-height:16px; margin:12px 0 0; color:#526a7a; font-size:11px; }
-        .platform-empty { padding:18px 8px 8px; color:#526a7a; font-size:12px; }
+        .platform-lever:hover:not(:disabled) .lever-knob { filter:brightness(1.14); }
+        .platform-lever:focus-visible { outline:2px solid #fff0a2; outline-offset:3px; border-radius:18px; }
+        .platform-spin-status { min-height:16px; margin:12px 0 0; color:#e7d8b5; font-size:11px; }
+        .platform-empty { padding:18px 8px 8px; color:#e7d8b5; font-size:12px; }
         .platform-modal-overlay { position:fixed; inset:0; z-index:50; display:grid; place-items:center; padding:18px; background:#0b1525c9; }
         .platform-modal-overlay[hidden] { display:none !important; }
         .platform-modal { position:relative; width:min(440px,100%); max-height:calc(100dvh - 36px); overflow:auto; padding:24px; border:1px solid #d8c17d; border-radius:18px; background:linear-gradient(150deg,#fff,#f3fbff); color:#18344b; box-shadow:0 24px 70px #112c4555; text-align:center; }
@@ -625,7 +632,7 @@
         .platform-modal-actions button,.platform-modal-actions a { display:grid; place-items:center; min-height:46px; padding:10px; border:1px solid #e0cf9f; border-radius:999px; background:linear-gradient(135deg,#fff5d5,#e8d394); color:#614b1e; cursor:pointer; font-size:13px; font-weight:800; }
         .platform-modal-actions a { border-color:#86d3e2; background:linear-gradient(135deg,#b7edf3,#79d4e2); color:#174f68; }
         .platform-modal-note { display:block; margin-top:14px; color:#728797; font-size:10px; line-height:1.45; }
-        .fortune-float-wrap { position:fixed; right:12px; bottom:270px; z-index:16; width:92px; height:92px; }
+        .fortune-float-wrap { position:fixed; right:12px; bottom:360px; z-index:16; width:92px; height:92px; }
         .fortune-float-wrap[hidden] { display:none !important; }
         .fortune-float { position:relative; display:block; width:100%; height:100%; padding:0; border:0; background:transparent; cursor:pointer; line-height:0; filter:drop-shadow(0 5px 8px #172f4c66); transition:transform .2s,filter .2s; }
         .fortune-float img { display:block; width:100%; height:100%; object-fit:contain; }
@@ -643,22 +650,24 @@
             .platform-dance { padding:25px 12px 16px; }
             .platform-picker-title { font-size:22px; }
             .platform-picker-hint { max-width:320px; margin-right:auto; margin-left:auto; font-size:10px; }
-            .slot-machine { margin-top:14px; padding:13px 56px 13px 10px; border-width:5px; border-radius:19px; }
-            .slot-machine-top { gap:6px; margin-bottom:9px; font-size:13px; }
-            .slot-machine-top span { font-size:19px; }
-            .platform-dance .platform-showcase { gap:4px; padding:5px; border-radius:11px; }
+            .slot-machine { margin-top:16px; padding:16px 63px 15px 11px; border-width:5px; border-radius:26px 26px 21px 21px; }
+            .slot-machine-top { min-height:80px; margin-bottom:12px; padding:7px 10px; border-radius:16px; }
+            .slot-machine-top img { width:100%; height:66px; border-radius:10px; }
+            .platform-dance .platform-showcase { gap:4px; padding:5px; border-radius:12px; }
             .platform-reel { min-height:72px; padding:4px; border-width:1px; border-radius:8px; }
             .platform-reel img { height:58px; }
-            .platform-lever { right:-5px; width:55px; height:152px; transform:translateY(-40%); }
-            .lever-base { right:6px; bottom:13px; width:38px; height:21px; }
-            .lever-arm { right:21px; bottom:29px; width:9px; height:87px; }
-            .lever-knob { top:9px; right:8px; width:35px; height:35px; }
+            .platform-lever { right:-8px; width:62px; height:170px; transform:translateY(-40%); }
+            .lever-track { top:32px; right:21px; width:20px; height:108px; }
+            .lever-base { right:6px; bottom:14px; width:45px; height:23px; }
+            .lever-pivot { right:18px; bottom:21px; width:23px; height:23px; }
+            .lever-arm { right:25px; bottom:31px; width:10px; height:94px; }
+            .lever-knob { top:-33px; right:auto; left:50%; width:38px; height:38px; }
             .lever-copy { right:1px; left:1px; font-size:9px; }
             .platform-spin-status { font-size:10px; }
             .platform-modal { padding:22px 18px; }
             .platform-modal-logo-wrap { width:154px; height:154px; }
             .platform-modal-logo { max-width:128px; max-height:128px; }
-            .fortune-float-wrap { right:8px; bottom:calc(318px + env(safe-area-inset-bottom)); width:80px; height:80px; }
+            .fortune-float-wrap { right:8px; bottom:calc(374px + env(safe-area-inset-bottom)); width:80px; height:80px; }
         }
     </style>
     {% if false and configuracao.tema.fundo_ativo and configuracao.tema.fundo_imagem %}
@@ -700,14 +709,14 @@
                         {% endif %}
                     {% endfor %}
                     <div class="platform-machine slot-machine" id="platformMachine" {% if platform_state.total == 0 %}hidden{% endif %}>
-                        <div class="slot-machine-top"><span>777</span><strong>SUA SORTE AQUI</strong></div>
+                        <div class="slot-machine-top"><img src="{{ url_for('static', filename='images/sua-sorte-aqui.png') }}" alt="Sua Sorte Aqui"></div>
                         <div class="platform-showcase" aria-label="Roleta de plataformas">
                             <div class="platform-reel"><img class="platform-reel-image" alt="Logo da plataforma"></div>
                             <div class="platform-reel"><img class="platform-reel-image" alt="Logo da plataforma"></div>
                             <div class="platform-reel"><img class="platform-reel-image" alt="Logo da plataforma"></div>
                         </div>
                         <button class="platform-lever" id="spinPlatformButton" type="button" aria-label="Puxar a alavanca e girar" {% if platform_state.total == 0 %}disabled{% endif %}>
-                            <span class="lever-rail" aria-hidden="true"><span class="lever-track"></span><span class="lever-base"></span><span class="lever-arm"><span class="lever-knob"></span></span></span>
+                            <span class="lever-rail" aria-hidden="true"><span class="lever-track"></span><span class="lever-base"></span><span class="lever-pivot"></span><span class="lever-arm"><span class="lever-knob"></span></span></span>
                             <span class="lever-copy">GIRAR</span>
                         </button>
                     </div>
