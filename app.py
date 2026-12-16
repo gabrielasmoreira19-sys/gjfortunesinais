@@ -57,7 +57,7 @@ PG_GAMES_URL = "https://www.pgsoft.com/pt/games/all/"
 PG_SYNC_INTERVAL = 6 * 60 * 60
 INTERVALO_SINAIS_SEGUNDOS = 5 * 60
 FP_SINAIS_URL = "https://www.grupofpsinais.site/"
-FP_GET_GAMES_ACTION = os.environ.get("FP_GET_GAMES_ACTION", "7820f629f67e9ffef54fa970c73dcc073f68f36ac7")
+FP_GET_GAMES_ACTION = os.environ.get("FP_GET_GAMES_ACTION", "78746827423f07bcde59e43b2c5bbc9dede80ad353")
 FP_SYNC_INTERVAL = 15
 FP_PROVEDORES = {
 	"pg": "PG",
@@ -751,19 +751,18 @@ def apostas_sugeridas_grupo_fp(bets, minima, padrao, maxima, categoria="PG"):
 	def escolher(bloco, indice):
 		inicio = inicios[bloco]
 		quantidade = blocos[bloco]
-		deslocamento = min(quantidade, max(1, int((indice / 10) * quantidade + 0.999)))
+		deslocamento = min(quantidade, max(1, (indice * quantidade + 9) // 10))
 		posicao = inicio + deslocamento - 1
 		return valores[posicao] if posicao < len(valores) else ""
 
-	bonus_extra = min(max(round((0.3 * padrao + 0.2 * minima + 0.5 * maxima) / 10), 1), 10)
+	bonus_extra = min(max(int((0.3 * padrao + 0.2 * minima + 0.5 * maxima) / 10 + 0.5), 1), 10)
 	resultado = {"minima": {}, "padrao": {}, "maxima": {}}
 	for chave, valor in (("minima", minima), ("padrao", padrao), ("maxima", maxima)):
 		faixa = nivel(valor)
 		if faixa:
 			resultado[chave]["bonus"] = escolher("minimum" if chave == "minima" else "standard" if chave == "padrao" else "maximum", faixa)
 		resultado[chave]["conexao"] = escolher("minimum" if chave == "minima" else "standard" if chave == "padrao" else "maximum", conexao(valor))
-	if nivel(minima):
-		resultado["minima"]["extra"] = escolher("minimum", bonus_extra)
+	resultado["minima"]["extra"] = escolher("minimum", bonus_extra)
 	return resultado
 
 
@@ -793,7 +792,7 @@ def sincronizar_sinais_grupo_fp():
 					resposta = requests.post(
 						FP_SINAIS_URL,
 						headers=headers,
-						data=json.dumps([codigo_provedor, None, "all", pagina]),
+						data=json.dumps([codigo_provedor, "$undefined", "all", pagina]),
 						timeout=12,
 					)
 					resposta.raise_for_status()
@@ -856,14 +855,6 @@ def sincronizar_sinais_grupo_fp():
 			return
 
 
-FAIXAS_PERCENTUAIS_POR_VOLATILIDADE = {
-	"baixa": {"minima": (28, 68), "padrao": (32, 62), "maxima": (42, 74), "distribuicao": (90, 99)},
-	"media": {"minima": (20, 80), "padrao": (24, 76), "maxima": (34, 88), "distribuicao": (86, 98)},
-	"alta": {"minima": (14, 86), "padrao": (18, 84), "maxima": (30, 94), "distribuicao": (82, 97)},
-	"muito_alta": {"minima": (10, 88), "padrao": (15, 88), "maxima": (25, 96), "distribuicao": (78, 96)},
-}
-
-
 def gerar_sinal_do_ciclo(jogo_id, jogo, agora=None):
 	sincronizar_sinais_grupo_fp()
 	chave_fp = str(jogo.get("fp_key", "")).strip()
@@ -874,35 +865,25 @@ def gerar_sinal_do_ciclo(jogo_id, jogo, agora=None):
 			"ciclo": ciclo,
 			"valido_ate": (ciclo + 1) * INTERVALO_SINAIS_SEGUNDOS,
 			**sinal_fp,
+			"fp_confirmado": True,
 			"apostas": {},
 			"faixas_aposta": sinal_fp.get("faixas_aposta"),
 			"fp_atualizado_em": ultima_atualizacao_fp_remota,
 		}
 	instante = time.time() if agora is None else agora
 	ciclo = int(instante // INTERVALO_SINAIS_SEGUNDOS)
-	gerador = random.Random(f"gjfortunesinais:{ciclo}:{jogo_id}")
-	faixas = FAIXAS_PERCENTUAIS_POR_VOLATILIDADE[classificar_volatilidade(jogo)]
-	minima = gerador.randint(*faixas["minima"])
-	padrao = gerador.randint(*faixas["padrao"])
-	maxima = gerador.randint(*faixas["maxima"])
-	distribuicao = gerador.randint(*faixas["distribuicao"])
-	escada = gerar_escada_apostas(jogo)
-	minima_aposta = escada[0]
-	meio = escada[1:max(2, len(escada) // 2)] or escada
-	altas = escada[max(1, len(escada) // 2):] or escada
 	return {
 		"ciclo": ciclo,
 		"valido_ate": (ciclo + 1) * INTERVALO_SINAIS_SEGUNDOS,
-		"minima": minima,
-		"padrao": padrao,
-		"maxima": maxima,
-		"distribuicao": distribuicao,
+		"minima": None,
+		"padrao": None,
+		"maxima": None,
+		"distribuicao": None,
+		"fp_confirmado": False,
 		"fp_atualizado_em": 0,
-		"apostas": {
-			"minima": formatar_valor_aposta(minima_aposta),
-			"padrao": formatar_valor_aposta(gerador.choice(meio)),
-			"maxima": formatar_valor_aposta(gerador.choice(altas)),
-		},
+		"apostas": {},
+		"faixas_aposta": None,
+		"apostas_sugeridas": {},
 	}
 
 
@@ -1094,6 +1075,15 @@ def index():
 		or str(jogo.get("id", "")).startswith("200")
 	]
 	catalogo["pg"] = ordenar_jogos_pg(catalogo.get("pg", []))
+	email_usuario = usuario_logado()
+	apostas_iniciais = {}
+	if email_usuario:
+		for jogos_provedor in catalogo.values():
+			for jogo in jogos_provedor:
+				sinal = jogo.get("sinal", {})
+				apostas = sinal.get("apostas_sugeridas")
+				if apostas:
+					apostas_iniciais[str(jogo.get("id"))] = apostas
 	return render_template(
 		"index.html",
 		dados=catalogo,
@@ -1101,7 +1091,8 @@ def index():
 		configuracao=configuracao,
 		stories_ativas=stories_ativas,
 		popup_entrada=popup_entrada,
-		usuario_email=usuario_logado(),
+		usuario_email=email_usuario,
+		apostas_iniciais=apostas_iniciais,
 		fp_atualizado_em=ultima_atualizacao_fp_remota,
 	)
 
