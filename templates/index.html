@@ -586,7 +586,7 @@
         .platform-picker-overlay[hidden] { display:none !important; }
         .platform-picker-dialog { position:relative; width:min(700px,100%); max-height:calc(100dvh - 32px); overflow:auto; border:1px solid #f1ce67; border-radius:26px; background:radial-gradient(ellipse at 50% 0%,#4a1b50 0,#21102f 48%,#100c20 100%); color:#fff5d9; box-shadow:0 28px 90px #000c,0 0 36px #f2b83e44,inset 0 0 0 4px #ffffff12; }
         .platform-picker-close { position:absolute; top:10px; right:10px; z-index:2; display:grid; place-items:center; width:36px; height:36px; border:1px solid #f1cf73; border-radius:50%; background:#2b1237; color:#ffe8a1; box-shadow:0 0 12px #f5bf4a44; cursor:pointer; font-size:21px; }
-        .platform-dance { width:auto; max-width:none; margin:0; padding:32px 28px 25px; overflow:visible; border:0; border-radius:26px; background:transparent; box-shadow:none; text-align:center; }
+        .platform-picker-overlay .platform-dance { width:auto; max-width:none; margin:0; padding:32px 28px 25px; overflow:visible; border:0; border-radius:26px; background:transparent; box-shadow:none; text-align:center; }
         .platform-picker-overlay .platform-dance { border-color:transparent !important; background:transparent !important; box-shadow:none !important; }
         .platform-picker-title { margin:0; color:#ffdf83; font-family:'Barlow Condensed',sans-serif; font-size:28px; text-shadow:0 0 15px #f3b73c66; text-transform:uppercase; }
         .platform-picker-hint { margin:5px 0 0; color:#e7d8b5; font-size:12px; line-height:1.45; }
@@ -598,7 +598,7 @@
         .slot-machine-top::before { top:3px; }
         .slot-machine-top::after { bottom:3px; }
         .slot-machine-top img { display:block; width:min(390px,94%); height:96px; border-radius:12px; object-fit:cover; object-position:center 49%; filter:drop-shadow(0 0 9px #ffbd47aa); }
-        .platform-dance .platform-showcase { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:7px; width:100%; margin:0; padding:9px; overflow:hidden; border:2px solid #e9c65e; border-radius:17px; background:linear-gradient(180deg,#180b26,#31133d 50%,#150b23); box-shadow:inset 0 0 16px #f4c45033,0 0 14px #f5bd4944; }
+        .platform-picker-overlay .platform-dance .platform-showcase { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:7px; width:100%; margin:0; padding:9px; overflow:hidden; border:2px solid #e9c65e; border-radius:17px; background:linear-gradient(180deg,#180b26,#31133d 50%,#150b23); box-shadow:inset 0 0 16px #f4c45033,0 0 14px #f5bd4944; }
         .platform-reel { position:relative; display:grid; place-items:center; min-width:0; min-height:105px; padding:7px; overflow:hidden; border:2px solid #e8c568; border-radius:12px; background:linear-gradient(155deg,#fff6d9,#fff 45%,#f4e9c8); box-shadow:inset 0 0 0 3px #ffffffa6,0 0 10px #ffc84f3d,0 3px 7px #100918aa; }
         .platform-reel img { display:block; width:min(100%,98px); height:86px; object-fit:contain; filter:drop-shadow(0 4px 4px #174b7044); }
         .platform-machine.is-spinning .platform-reel { animation:platformReelPulse .16s ease-in-out infinite alternate; }
@@ -642,18 +642,22 @@
         .fortune-float-close:hover,.fortune-float-close:focus-visible { opacity:1; }
         @media(prefers-reduced-motion:reduce) {
             .seasonal-sky { display:none !important; }
+            .platform-dance .platform-card { animation:none; }
             .platform-machine.is-spinning .platform-reel,.platform-machine.is-spinning .platform-reel img,.platform-machine.is-spinning .lever-arm { animation:none; }
         }
         @media(max-width:760px) {
+            .platform-dance .platform-showcase { width:max-content; flex-wrap:nowrap; gap:8px; padding:11px 8px; }
+            .platform-dance .platform-card { width:68px; height:68px; }
+            .platform-dance .platform-card img { width:58px; height:58px; }
             .platform-picker-overlay { padding:10px; }
             .platform-picker-dialog { max-height:calc(100dvh - 20px); border-radius:19px; }
-            .platform-dance { padding:25px 12px 16px; }
+            .platform-picker-overlay .platform-dance { padding:25px 12px 16px; }
             .platform-picker-title { font-size:22px; }
             .platform-picker-hint { max-width:320px; margin-right:auto; margin-left:auto; font-size:10px; }
             .slot-machine { margin-top:16px; padding:16px 63px 15px 11px; border-width:5px; border-radius:26px 26px 21px 21px; }
             .slot-machine-top { min-height:80px; margin-bottom:12px; padding:7px 10px; border-radius:16px; }
             .slot-machine-top img { width:100%; height:66px; border-radius:10px; }
-            .platform-dance .platform-showcase { gap:4px; padding:5px; border-radius:12px; }
+            .platform-picker-overlay .platform-dance .platform-showcase { gap:4px; padding:5px; border-radius:12px; }
             .platform-reel { min-height:72px; padding:4px; border-width:1px; border-radius:8px; }
             .platform-reel img { height:58px; }
             .platform-lever { right:-8px; width:62px; height:170px; transform:translateY(-40%); }
@@ -696,6 +700,7 @@
     <header class="top"><div class="top-in"><a class="icon-btn" href="#catalogo" aria-label="Início">⌂</a><a class="icon-btn" href="{{ configuracao.telegram.link if configuracao.telegram.ativo else '#lancamentos' }}" aria-label="Telegram"><svg viewBox="0 0 240 240" width="20" height="20" fill="currentColor"><path d="M120 0C53.7 0 0 53.7 0 120s53.7 120 120 120 120-53.7 120-120S186.3 0 120 0zm55.6 82.1-19.2 90.5c-1.4 6.5-5.3 8.1-10.7 5l-29.6-21.8-14.3 13.7c-1.6 1.6-2.9 2.9-6 2.9l2.1-30.3 55.2-49.9c2.4-2.1-.5-3.3-3.7-1.2l-68.2 43-29.4-9.2c-6.4-2-6.5-6.4 1.3-9.5l114.9-44.3c5.3-2 9.9 1.3 8.1 9.7z"/></svg></a><a class="brand" href="#topo"><span class="brand-mark">777</span><span>SINAIS777EQUIPE</span></a><div class="timer">SINAIS777EQUIPE - Atualização em <b id="countdownTop">--:--</b></div><button class="icon-btn" type="button" aria-label="Mensagens">▣</button><button class="icon-btn vip" type="button" aria-label="VIP">VIP</button></div></header>
     <main class="main" id="topo">{% if configuracao.banner.ativo %}<a class="managed-banner" href="{{ configuracao.banner.link or '#' }}">{% if configuracao.banner.imagem %}<img src="{{ configuracao.banner.imagem }}" alt="Banner principal">{% endif %}<div><strong>SINAIS777EQUIPE</strong><span>{{ configuracao.banner.texto }}</span></div></a>{% endif %}<div class="timer-mobile">Atualização dos sinais em <b id="countdownTopMobile">--:--</b></div>
         <section class="hero-carousel" id="lancamentos"><div class="hero-track">{% if configuracao.banner.ativo and configuracao.banner.imagem %}<a class="hero-card" href="{{ configuracao.banner.link or '#' }}" target="_blank" rel="noopener"><img src="{{ configuracao.banner.imagem }}" alt="Banner principal"></a>{% endif %}{% for plataforma in configuracao.plataformas %}<a class="hero-card" href="{{ plataforma.link or '#' }}" target="_blank" rel="noopener">{% if plataforma.imagem %}<img src="{{ plataforma.imagem }}" alt="Banner da plataforma">{% else %}<span>PLATAFORMA</span>{% endif %}</a>{% endfor %}{% if configuracao.banner.ativo and configuracao.banner.imagem %}<a class="hero-card" href="{{ configuracao.banner.link or '#' }}" target="_blank" rel="noopener"><img src="{{ configuracao.banner.imagem }}" alt="Banner principal"></a>{% endif %}{% for plataforma in configuracao.plataformas %}<a class="hero-card" href="{{ plataforma.link or '#' }}" target="_blank" rel="noopener">{% if plataforma.imagem %}<img src="{{ plataforma.imagem }}" alt="Banner da plataforma">{% else %}<span>PLATAFORMA</span>{% endif %}</a>{% endfor %}</div></section>
+        <section class="platform-dance"><div class="platform-showcase">{% for plataforma in configuracao.plataformas %}<a class="platform-card" href="{{ plataforma.link or '#' }}" target="_blank" rel="noopener">{% if plataforma.imagem %}<img src="{{ plataforma.imagem }}" alt="Logo da plataforma" title="Abrir plataforma">{% else %}<span>ABRIR</span>{% endif %}</a>{% endfor %}</div></section>
         <div class="platform-picker-overlay" id="platformPickerOverlay" hidden>
             <section class="platform-picker-dialog" role="dialog" aria-modal="true" aria-labelledby="platformPickerTitle">
                 <button class="platform-picker-close" id="closePlatformPicker" type="button" aria-label="Fechar roleta">×</button>
@@ -1328,7 +1333,7 @@
         seasonalSky.className = 'seasonal-sky';
         seasonalSky.setAttribute('aria-hidden', 'true');
         document.body.appendChild(seasonalSky);
-        const seasonalPlatforms = document.querySelectorAll('.platform-dance .platform-reel, .telegram-float, .whatsapp-float');
+        const seasonalPlatforms = document.querySelectorAll('.platform-dance .platform-card, .platform-dance .platform-reel, .telegram-float, .whatsapp-float');
         const seasonalSnowColors = ['#ffffff', '#ffffff', '#e33b4c', '#31a56b', '#d2a83c'];
         let currentSeason = null;
         function atualizarDecoracaoSazonal() {
